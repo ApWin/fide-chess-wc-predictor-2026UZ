@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Stockfish binaries (>100MB, exceed GitHub file limit) — download separately
+tools/
+
+# Private / not for repo
+output/linkedin/

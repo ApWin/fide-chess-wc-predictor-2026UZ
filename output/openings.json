@@ -1,0 +1,937 @@
+{
+  "pairings": {
+    "gukesh_white": {
+      "white": "gukesh",
+      "black": "sindarov",
+      "top_lines": [
+        {
+          "p": 0.046435689754644356,
+          "eco": "C55",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 h6 5. a3",
+          "name": "Italian Game: Two Knights Defense, Modern Bishop's Opening"
+        },
+        {
+          "p": 0.036199326775064294,
+          "eco": "D02",
+          "san": "1. d4 d5 2. Nf3 Nf6 3. Bf4 c5 4. e3 e6 5. Nbd2 Nc6 6. c3 Be7 7. Ne5 Qb6 8. Rb1 Nxe5",
+          "name": "Queen's Pawn Game: London System"
+        },
+        {
+          "p": 0.03386702487091475,
+          "eco": "B40",
+          "san": "1. e4 c5 2. Nf3 e6 3. Nc3",
+          "name": "Sicilian Defense: French Variation"
+        },
+        {
+          "p": 0.031598336314925014,
+          "eco": "C43",
+          "san": "1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 d5 5. Be2 Nc6 6. O-O a6 7. Nc3 Be6 8. Be3 Be7",
+          "name": "Petrov's Defense: Modern Attack"
+        },
+        {
+          "p": 0.027495836144094097,
+          "eco": "D31",
+          "san": "1. d4 d5 2. c4 e6 3. Nc3 Be7 4. cxd5",
+          "name": "Queen's Gambit Declined: Charousek Variation"
+        },
+        {
+          "p": 0.025062713934822525,
+          "eco": "C50",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5 5. Bg5 h6",
+          "name": "Italian Game: Giuoco Pianissimo, Normal"
+        },
+        {
+          "p": 0.02301680739116218,
+          "eco": "D35",
+          "san": "1. d4 Nf6 2. c4 e6 3. Nc3 d5",
+          "name": "Queen's Gambit Declined: Normal Defense"
+        },
+        {
+          "p": 0.02285253696491672,
+          "eco": "E60",
+          "san": "1. d4 Nf6 2. c4 g6 3. h4",
+          "name": "Indian Defense: Anti-Gr\u00fcnfeld, Basman-Williams Attack"
+        },
+        {
+          "p": 0.022563976651747336,
+          "eco": "D43",
+          "san": "1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 c6",
+          "name": "Semi-Slav Defense"
+        },
+        {
+          "p": 0.022316556944198988,
+          "eco": "C78",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Bc5 6. c3 b5 7. Bb3 d6 8. a4",
+          "name": "Ruy Lopez: Morphy Defense, M\u00f8ller Variation"
+        }
+      ],
+      "families": [
+        {
+          "family": "Ruy Lopez",
+          "p": 0.13126105016325143,
+          "white_edge": -0.0015597149844018112,
+          "white_n": 14,
+          "black_edge": -0.004490387285420302,
+          "black_n": 9,
+          "white_edge_results": 0.0054235891199914486,
+          "black_edge_results": -0.0028665113417102187
+        },
+        {
+          "family": "Sicilian Defense",
+          "p": 0.12331368917510759,
+          "white_edge": 0.0009585867977737288,
+          "white_n": 12,
+          "black_edge": -0.004416751159648973,
+          "black_n": 7,
+          "white_edge_results": -1.1417046684634271e-05,
+          "black_edge_results": -0.0036171277908609197
+        },
+        {
+          "family": "Queen's Pawn Game",
+          "p": 0.10840143804513615,
+          "white_edge": 0.00537137839383191,
+          "white_n": 7,
+          "black_edge": -0.00041928154206140013,
+          "black_n": 1,
+          "white_edge_results": 0.0034552641896358595,
+          "black_edge_results": -0.00044723945692038455
+        },
+        {
+          "family": "Italian Game",
+          "p": 0.10688133107206702,
+          "white_edge": 0.001374479246922873,
+          "white_n": 12,
+          "black_edge": -0.002488286957649429,
+          "black_n": 4,
+          "white_edge_results": -0.0003679982475411192,
+          "black_edge_results": -0.0005468108496402274
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "p": 0.07951843695021259,
+          "white_edge": 0.0004970886806993836,
+          "white_n": 13,
+          "black_edge": 0.0043616009224611355,
+          "black_n": 6,
+          "white_edge_results": -0.003713003125575986,
+          "black_edge_results": -0.001577247162323525
+        },
+        {
+          "family": "Petrov's Defense",
+          "p": 0.07565315589040288,
+          "white_edge": -0.003148024961853317,
+          "white_n": 9,
+          "black_edge": -0.0007485696771925077,
+          "black_n": 1,
+          "white_edge_results": -0.005000594957976452,
+          "black_edge_results": -0.0008145655194629995
+        },
+        {
+          "family": "Semi-Slav Defense",
+          "p": 0.05619121558207891,
+          "white_edge": -0.00010772804797527516,
+          "white_n": 2,
+          "black_edge": 0.007747357300808356,
+          "black_n": 9,
+          "white_edge_results": 0.00022055416910483731,
+          "black_edge_results": 0.003340802416163237
+        },
+        {
+          "family": "King's Indian Defense",
+          "p": 0.04274247015908621,
+          "white_edge": 0.0,
+          "white_n": 0,
+          "black_edge": 0.003942915235406217,
+          "black_n": 8,
+          "white_edge_results": 0.0014908942061009178,
+          "black_edge_results": 0.0038970754027754105
+        },
+        {
+          "family": "Indian Defense",
+          "p": 0.04206803035945286,
+          "white_edge": -0.002401116245786932,
+          "white_n": 6,
+          "black_edge": -0.0007274021451143027,
+          "black_n": 2,
+          "white_edge_results": -0.0004279514427093989,
+          "black_edge_results": -0.0007420036070819035
+        },
+        {
+          "family": "English Opening",
+          "p": 0.037444665771816564,
+          "white_edge": 0.007631691128034034,
+          "white_n": 6,
+          "black_edge": -0.0045688876678405595,
+          "black_n": 5,
+          "white_edge_results": -0.0035786604931151603,
+          "black_edge_results": -0.0015661542623659928
+        },
+        {
+          "family": "King's Indian Attack",
+          "p": 0.023881446090511894,
+          "white_edge": -0.0008590334178197856,
+          "white_n": 1,
+          "black_edge": 0.002436128377021715,
+          "black_n": 2,
+          "white_edge_results": 0.0007994323912385687,
+          "black_edge_results": -0.00033557953994106166
+        },
+        {
+          "family": "Four Knights Game",
+          "p": 0.0190670109387305,
+          "white_edge": 0.001390146696776948,
+          "white_n": 3,
+          "black_edge": -0.0002918781667711052,
+          "black_n": 3,
+          "white_edge_results": -1.0969671118321638e-05,
+          "black_edge_results": -0.00036217241171661394
+        }
+      ],
+      "adj_score": 0.0013291809644178176,
+      "adj_elo": 1.3276505835524894
+    },
+    "sindarov_white": {
+      "white": "sindarov",
+      "black": "gukesh",
+      "top_lines": [
+        {
+          "p": 0.057447445069775435,
+          "eco": "D38",
+          "san": "1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 Bb4",
+          "name": "Queen's Gambit Declined: Ragozin Defense"
+        },
+        {
+          "p": 0.035536046800092355,
+          "eco": "C54",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O",
+          "name": "Italian Game: Classical Variation, Giuoco Pianissimo"
+        },
+        {
+          "p": 0.035289653175160016,
+          "eco": "C67",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8",
+          "name": "Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense"
+        },
+        {
+          "p": 0.032492264465927255,
+          "eco": "A05",
+          "san": "1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4",
+          "name": "King's Indian Attack"
+        },
+        {
+          "p": 0.029426080866263193,
+          "eco": "E10",
+          "san": "1. d4 Nf6 2. c4 e6 3. Nf3 Nc6",
+          "name": "Indian Defense: Anti-Nimzo-Indian"
+        },
+        {
+          "p": 0.02908125414473492,
+          "eco": "D37",
+          "san": "1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Nbd7 5. Bf4",
+          "name": "Queen's Gambit Declined: Barmen Variation"
+        },
+        {
+          "p": 0.027015311247647146,
+          "eco": "C67",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Be7 6. Qe2 Nd6 7. Bxc6 bxc6 8. dxe5 Nf5",
+          "name": "Ruy Lopez: Berlin Defense, Cordel Variation"
+        },
+        {
+          "p": 0.025424316359705042,
+          "eco": "B31",
+          "san": "1. e4 c5 2. Nf3 Nc6 3. Bb5 g6 4. O-O Bg7 5. Re1 e5",
+          "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation"
+        },
+        {
+          "p": 0.024664298281937988,
+          "eco": "B11",
+          "san": "1. e4 c6 2. Nf3 d5 3. Nc3 Bg4 4. h3 Bxf3 5. Qxf3 e6 6. Be2 d4",
+          "name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line"
+        },
+        {
+          "p": 0.02158512630160118,
+          "eco": "C55",
+          "san": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Be7",
+          "name": "Italian Game: Two Knights Defense, Modern Bishop's Opening"
+        }
+      ],
+      "families": [
+        {
+          "family": "Ruy Lopez",
+          "p": 0.16868605808080786,
+          "white_edge": -0.003175032450295037,
+          "white_n": 9,
+          "black_edge": -0.0023499938030549076,
+          "black_n": 18,
+          "white_edge_results": -0.0020970686223930586,
+          "black_edge_results": -0.004621406222506691
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "p": 0.14325710152406299,
+          "white_edge": -0.010012054567318967,
+          "white_n": 11,
+          "black_edge": 0.008711238288642393,
+          "black_n": 19,
+          "white_edge_results": -0.0003926399029740253,
+          "black_edge_results": 0.005255461594934255
+        },
+        {
+          "family": "Italian Game",
+          "p": 0.13220821938583507,
+          "white_edge": 0.00288791126878584,
+          "white_n": 13,
+          "black_edge": -0.010304209158063668,
+          "black_n": 12,
+          "white_edge_results": -0.0012014850575241876,
+          "black_edge_results": -0.0028585167929142184
+        },
+        {
+          "family": "Sicilian Defense",
+          "p": 0.11535268293591791,
+          "white_edge": -0.00608728010404616,
+          "white_n": 9,
+          "black_edge": -0.012990059136781288,
+          "black_n": 10,
+          "white_edge_results": -0.0008866931996455295,
+          "black_edge_results": -0.0033044709691468855
+        },
+        {
+          "family": "Caro-Kann Defense",
+          "p": 0.08236712778198625,
+          "white_edge": -0.0013454287706438884,
+          "white_n": 3,
+          "black_edge": 0.008168602238491342,
+          "black_n": 9,
+          "white_edge_results": -0.0014338970705789985,
+          "black_edge_results": -0.0023699952135821443
+        },
+        {
+          "family": "English Opening",
+          "p": 0.07868548457279252,
+          "white_edge": 0.006140531634861747,
+          "white_n": 6,
+          "black_edge": 0.00031622376998914164,
+          "black_n": 5,
+          "white_edge_results": 0.005586165389239832,
+          "black_edge_results": -0.0045747582518072556
+        },
+        {
+          "family": "King's Indian Attack",
+          "p": 0.04936682016873797,
+          "white_edge": -0.0009229492409399202,
+          "white_n": 1,
+          "black_edge": 0.00035583570787457264,
+          "black_n": 1,
+          "white_edge_results": -0.00036628517360203416,
+          "black_edge_results": 0.0032603610419098786
+        },
+        {
+          "family": "Indian Defense",
+          "p": 0.037457729901690204,
+          "white_edge": 0.0005846087131940108,
+          "white_n": 2,
+          "black_edge": -0.001188351532276756,
+          "black_n": 1,
+          "white_edge_results": -0.0007727092407428758,
+          "black_edge_results": 0.0006269008990756528
+        },
+        {
+          "family": "Queen's Indian Defense",
+          "p": 0.027029612857250793,
+          "white_edge": 0.005898460051968867,
+          "white_n": 1,
+          "black_edge": 0.008599546180695479,
+          "black_n": 2,
+          "white_edge_results": 0.001046900389209182,
+          "black_edge_results": 0.0019542361122125624
+        },
+        {
+          "family": "Bishop's Opening",
+          "p": 0.017057118812819124,
+          "white_edge": 0.0013710075311052174,
+          "white_n": 3,
+          "black_edge": -0.00407080119716789,
+          "black_n": 1,
+          "white_edge_results": 0.0020014583232768673,
+          "black_edge_results": -0.0009227759957728849
+        },
+        {
+          "family": "Queen's Pawn Game",
+          "p": 0.016792424705414356,
+          "white_edge": -0.000591971988227606,
+          "white_n": 1,
+          "black_edge": -0.007767078597588866,
+          "black_n": 7,
+          "white_edge_results": -0.00046265862288994905,
+          "black_edge_results": -0.003879407636428734
+        },
+        {
+          "family": "Nimzo-Larsen Attack",
+          "p": 0.016005522245740592,
+          "white_edge": 0.001894712813136733,
+          "white_n": 1,
+          "black_edge": 0.0020383218274184272,
+          "black_n": 1,
+          "white_edge_results": 0.0005693061994280057,
+          "black_edge_results": 0.000426458884286359
+        }
+      ],
+      "adj_score": -0.0004651285859058699,
+      "adj_elo": -0.4645930501836146
+    }
+  },
+  "repertoire": {
+    "gukesh": {
+      "white": [
+        {
+          "family": "Queen's Pawn Game",
+          "share": 0.10847223345109074,
+          "n": 9,
+          "score_pct": 0.75,
+          "residual": 0.14938523342475016,
+          "edge": 0.0034552641896358595,
+          "vs_own_average": 0.17621847367142884,
+          "engine_gain": 0.02576237815713675,
+          "engine_vs_own": 0.05240284196003517,
+          "engine_games": 7
+        },
+        {
+          "family": "Ruy Lopez",
+          "share": 0.10253442822047505,
+          "n": 20,
+          "score_pct": 0.6842105263157895,
+          "residual": 0.09277117245208012,
+          "edge": 0.0054235891199914486,
+          "vs_own_average": 0.1196044126987588,
+          "engine_gain": -0.03502856370864474,
+          "engine_vs_own": -0.008388099905746325,
+          "engine_games": 14
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "share": 0.09873673259526666,
+          "n": 17,
+          "score_pct": 0.5625,
+          "residual": -0.12337132151165431,
+          "edge": -0.003713003125575986,
+          "vs_own_average": -0.09653808126497564,
+          "engine_gain": -0.023799732933068453,
+          "engine_vs_own": 0.002840730869829961,
+          "engine_games": 13
+        },
+        {
+          "family": "Sicilian Defense",
+          "share": 0.09800728301138777,
+          "n": 18,
+          "score_pct": 0.5833333333333334,
+          "residual": -0.027098369441910734,
+          "edge": -1.1417046684634271e-05,
+          "vs_own_average": -0.0002651291952320625,
+          "engine_gain": -0.020785769072131706,
+          "engine_vs_own": 0.005854694730766708,
+          "engine_games": 12
+        },
+        {
+          "family": "Petrov's Defense",
+          "share": 0.09121218584884033,
+          "n": 10,
+          "score_pct": 0.4444444444444444,
+          "residual": -0.25408250000360855,
+          "edge": -0.005000594957976452,
+          "vs_own_average": -0.2272492597569299,
+          "engine_gain": -0.05122708987322524,
+          "engine_vs_own": -0.024586626070326825,
+          "engine_games": 9
+        },
+        {
+          "family": "Italian Game",
+          "share": 0.0842166614202665,
+          "n": 18,
+          "score_pct": 0.5588235294117647,
+          "residual": -0.03586002078930495,
+          "edge": -0.0003679982475411192,
+          "vs_own_average": -0.009026780542626275,
+          "engine_gain": -0.018245651331876837,
+          "engine_vs_own": 0.008394812471021577,
+          "engine_games": 12
+        },
+        {
+          "family": "Nimzo-Indian Defense",
+          "share": 0.052214652178173254,
+          "n": 7,
+          "score_pct": 0.5714285714285714,
+          "residual": -0.11012503929179915,
+          "edge": -0.0014325370843141115,
+          "vs_own_average": -0.08329179904512048,
+          "engine_gain": -0.11824761803981194,
+          "engine_vs_own": -0.09160715423691353,
+          "engine_games": 7
+        },
+        {
+          "family": "French Defense",
+          "share": 0.04956605626515537,
+          "n": 8,
+          "score_pct": 0.625,
+          "residual": 0.06325911499446583,
+          "edge": 0.001766516769434206,
+          "vs_own_average": 0.0900923552411445,
+          "engine_gain": -0.024625562362459285,
+          "engine_vs_own": 0.002014901440439129,
+          "engine_games": 8
+        },
+        {
+          "family": "English Opening",
+          "share": 0.043838932417236715,
+          "n": 11,
+          "score_pct": 0.5555555555555556,
+          "residual": -0.18946347821157872,
+          "edge": -0.0035786604931151603,
+          "vs_own_average": -0.16263023796490006,
+          "engine_gain": 0.058950956294696474,
+          "engine_vs_own": 0.08559142009759489,
+          "engine_games": 6
+        },
+        {
+          "family": "Indian Defense",
+          "share": 0.02856164540128386,
+          "n": 5,
+          "score_pct": 0.5,
+          "residual": -0.06149730710613999,
+          "edge": -0.0004279514427093989,
+          "vs_own_average": -0.034664066859461315,
+          "engine_gain": -0.053569613037119455,
+          "engine_vs_own": -0.02692914923422104,
+          "engine_games": 6
+        }
+      ],
+      "black": [
+        {
+          "family": "Ruy Lopez",
+          "share": 0.23411606335638874,
+          "n": 23,
+          "score_pct": 0.42857142857142855,
+          "residual": -0.08884178907743065,
+          "edge": -0.004621406222506691,
+          "vs_own_average": -0.09264819141311033,
+          "engine_gain": 0.03637795801319294,
+          "engine_vs_own": -0.01035192840674664,
+          "engine_games": 18
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "share": 0.1284678563534955,
+          "n": 21,
+          "score_pct": 0.5714285714285714,
+          "residual": 0.10916589431031404,
+          "edge": 0.005255461594934255,
+          "vs_own_average": 0.10535949197463436,
+          "engine_gain": 0.08354246787900049,
+          "engine_vs_own": 0.03681258145906091,
+          "engine_games": 19
+        },
+        {
+          "family": "Sicilian Defense",
+          "share": 0.1126252255275826,
+          "n": 22,
+          "score_pct": 0.5,
+          "residual": -0.06906587851024375,
+          "edge": -0.0033044709691468855,
+          "vs_own_average": -0.07287228084592343,
+          "engine_gain": -0.04587829189480544,
+          "engine_vs_own": -0.09260817831474502,
+          "engine_games": 10
+        },
+        {
+          "family": "Caro-Kann Defense",
+          "share": 0.08431885706202956,
+          "n": 12,
+          "score_pct": 0.4583333333333333,
+          "residual": -0.07756343333064061,
+          "edge": -0.0023699952135821443,
+          "vs_own_average": -0.08136983566632029,
+          "engine_gain": 0.11052809996294241,
+          "engine_vs_own": 0.06379821354300283,
+          "engine_games": 9
+        },
+        {
+          "family": "Italian Game",
+          "share": 0.06972619673410183,
+          "n": 16,
+          "score_pct": 0.46875,
+          "residual": -0.07051503428009,
+          "edge": -0.0028585167929142184,
+          "vs_own_average": -0.07432143661576968,
+          "engine_gain": -0.016204423965455107,
+          "engine_vs_own": -0.06293431038539468,
+          "engine_games": 12
+        },
+        {
+          "family": "Nimzo-Indian Defense",
+          "share": 0.06756465453663113,
+          "n": 12,
+          "score_pct": 0.6666666666666666,
+          "residual": 0.17969872321293667,
+          "edge": 0.005123077307104573,
+          "vs_own_average": 0.175892320877257,
+          "engine_gain": 0.02708850307909443,
+          "engine_vs_own": -0.019641383340845153,
+          "engine_games": 10
+        },
+        {
+          "family": "King's Indian Attack",
+          "share": 0.06335971937984125,
+          "n": 4,
+          "score_pct": 0.8333333333333334,
+          "residual": 0.4417815689655734,
+          "edge": 0.0032603610419098786,
+          "vs_own_average": 0.4379751666298937,
+          "engine_gain": 0.06889545332227331,
+          "engine_vs_own": 0.022165566902333733,
+          "engine_games": 1
+        },
+        {
+          "family": "English Opening",
+          "share": 0.03844302951400946,
+          "n": 9,
+          "score_pct": 0.3125,
+          "residual": -0.2295062685064904,
+          "edge": -0.0045747582518072556,
+          "vs_own_average": -0.23331267084217006,
+          "engine_gain": 0.05092248081161612,
+          "engine_vs_own": 0.004192594391676539,
+          "engine_games": 5
+        },
+        {
+          "family": "Queen's Pawn Game",
+          "share": 0.037183253486996394,
+          "n": 8,
+          "score_pct": 0.4375,
+          "residual": -0.19404338712218577,
+          "edge": -0.003879407636428734,
+          "vs_own_average": -0.19784978945786544,
+          "engine_gain": -0.029045261483996738,
+          "engine_vs_own": -0.07577514790393632,
+          "engine_games": 7
+        },
+        {
+          "family": "Queen's Gambit Accepted",
+          "share": 0.028238710867081945,
+          "n": 8,
+          "score_pct": 0.5,
+          "residual": 0.045960442219737094,
+          "edge": 0.0008265498016481848,
+          "vs_own_average": 0.04215403988405742,
+          "engine_gain": 0.045035723711591744,
+          "engine_vs_own": -0.0016941627083478378,
+          "engine_games": 8
+        }
+      ]
+    },
+    "sindarov": {
+      "white": [
+        {
+          "family": "Ruy Lopez",
+          "share": 0.1801990032320819,
+          "n": 11,
+          "score_pct": 0.7222222222222222,
+          "residual": -0.009551028888664131,
+          "edge": -0.0020970686223930586,
+          "vs_own_average": -0.095300118506529,
+          "engine_gain": -0.03620105017790755,
+          "engine_vs_own": -0.024797559283202084,
+          "engine_games": 9
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "share": 0.15951753852924916,
+          "n": 14,
+          "score_pct": 0.6071428571428571,
+          "residual": 0.07413816677277583,
+          "edge": -0.0003926399029740253,
+          "vs_own_average": -0.011610922845089036,
+          "engine_gain": -0.07720232723830645,
+          "engine_vs_own": -0.06579883634360098,
+          "engine_games": 11
+        },
+        {
+          "family": "Italian Game",
+          "share": 0.1415787177094874,
+          "n": 22,
+          "score_pct": 0.725,
+          "residual": 0.06051790340985693,
+          "edge": -0.0012014850575241876,
+          "vs_own_average": -0.02523118620800794,
+          "engine_gain": 0.0051001612886984295,
+          "engine_vs_own": 0.016503652183403897,
+          "engine_games": 13
+        },
+        {
+          "family": "Petrov's Defense",
+          "share": 0.06942661649633822,
+          "n": 8,
+          "score_pct": 0.625,
+          "residual": 0.03802316257145652,
+          "edge": -0.000935802491106046,
+          "vs_own_average": -0.04772592704640835,
+          "engine_gain": 0.015449282937973773,
+          "engine_vs_own": 0.02685277383267924,
+          "engine_games": 5
+        },
+        {
+          "family": "English Opening",
+          "share": 0.0681564297322324,
+          "n": 11,
+          "score_pct": 0.9545454545454546,
+          "residual": 0.29446854188855315,
+          "edge": 0.005586165389239832,
+          "vs_own_average": 0.20871945227068828,
+          "engine_gain": 0.05746418390562603,
+          "engine_vs_own": 0.0688676748003315,
+          "engine_games": 6
+        },
+        {
+          "family": "King's Indian Attack",
+          "share": 0.060204360201294126,
+          "n": 1,
+          "engine_gain": -0.06889545332227331,
+          "engine_vs_own": -0.05749196242756785,
+          "engine_games": 1
+        },
+        {
+          "family": "Sicilian Defense",
+          "share": 0.053824594225123853,
+          "n": 12,
+          "score_pct": 0.6666666666666666,
+          "residual": 0.055305956430035025,
+          "edge": -0.0008866931996455295,
+          "vs_own_average": -0.030443133187829846,
+          "engine_gain": -0.058946214194908066,
+          "engine_vs_own": -0.0475427233002026,
+          "engine_games": 9
+        },
+        {
+          "family": "Queen's Gambit Accepted",
+          "share": 0.04809260795248604,
+          "n": 4,
+          "score_pct": 0.5,
+          "residual": -0.04697995808962116,
+          "edge": -0.001314148987202832,
+          "vs_own_average": -0.13272904770748603,
+          "engine_gain": 0.028716321931049213,
+          "engine_vs_own": 0.04011981282575468,
+          "engine_games": 4
+        },
+        {
+          "family": "Bishop's Opening",
+          "share": 0.03866226764418963,
+          "n": 3,
+          "score_pct": 1.0,
+          "residual": 0.3546116577113907,
+          "edge": 0.0020014583232768673,
+          "vs_own_average": 0.2688625680935258,
+          "engine_gain": 0.01797792055528143,
+          "engine_vs_own": 0.029381411449986898,
+          "engine_games": 3
+        },
+        {
+          "family": "French Defense",
+          "share": 0.031316665077363956,
+          "n": 7,
+          "score_pct": 0.7857142857142857,
+          "residual": 0.12764648912629217,
+          "edge": 0.000720594094739536,
+          "vs_own_average": 0.0418973995084273,
+          "engine_gain": -0.03655443270372534,
+          "engine_vs_own": -0.025150941809019875,
+          "engine_games": 4
+        }
+      ],
+      "black": [
+        {
+          "family": "Ruy Lopez",
+          "share": 0.11164081296483087,
+          "n": 12,
+          "score_pct": 0.5,
+          "residual": -0.03370911570568597,
+          "edge": -0.0028665113417102187,
+          "vs_own_average": -0.10710328740389999,
+          "engine_gain": 0.03558364409385317,
+          "engine_vs_own": -0.0350707108219948,
+          "engine_games": 9
+        },
+        {
+          "family": "Semi-Slav Defense",
+          "share": 0.1087307961627293,
+          "n": 12,
+          "score_pct": 0.6666666666666666,
+          "residual": 0.18809505465315182,
+          "edge": 0.003340802416163237,
+          "vs_own_average": 0.1147008829549378,
+          "engine_gain": 0.13116257174906223,
+          "engine_vs_own": 0.060508216833214265,
+          "engine_games": 9
+        },
+        {
+          "family": "King's Indian Defense",
+          "share": 0.10057338902385211,
+          "n": 13,
+          "score_pct": 0.8181818181818182,
+          "residual": 0.2190030799291862,
+          "edge": 0.0038970754027754105,
+          "vs_own_average": 0.14560890823097217,
+          "engine_gain": 0.10480570606132415,
+          "engine_vs_own": 0.03415135114547618,
+          "engine_games": 8
+        },
+        {
+          "family": "Sicilian Defense",
+          "share": 0.09779949438074646,
+          "n": 12,
+          "score_pct": 0.5909090909090909,
+          "residual": -0.0617548757603167,
+          "edge": -0.0036171277908609197,
+          "vs_own_average": -0.13514904745853074,
+          "engine_gain": 0.02756479837638178,
+          "engine_vs_own": -0.04308955653946619,
+          "engine_games": 7
+        },
+        {
+          "family": "Italian Game",
+          "share": 0.09528236790324125,
+          "n": 12,
+          "score_pct": 0.5416666666666666,
+          "residual": 0.05462033252723288,
+          "edge": -0.0005468108496402274,
+          "vs_own_average": -0.01877383917098114,
+          "engine_gain": 0.03003831090624067,
+          "engine_vs_own": -0.0406160440096073,
+          "engine_games": 4
+        },
+        {
+          "family": "Queen's Gambit Declined",
+          "share": 0.09434639676753367,
+          "n": 10,
+          "score_pct": 0.55,
+          "residual": 0.008727038042949496,
+          "edge": -0.001577247162323525,
+          "vs_own_average": -0.06466713365526452,
+          "engine_gain": 0.11957085462599762,
+          "engine_vs_own": 0.04891649971014965,
+          "engine_games": 6
+        },
+        {
+          "family": "Catalan Opening",
+          "share": 0.06850693889014874,
+          "n": 7,
+          "score_pct": 0.7142857142857143,
+          "residual": 0.22834872210633644,
+          "edge": 0.0026650659775352753,
+          "vs_own_average": 0.15495455040812242,
+          "engine_gain": 0.08781455125677434,
+          "engine_vs_own": 0.017160196340926373,
+          "engine_games": 6
+        },
+        {
+          "family": "Queen's Pawn Game",
+          "share": 0.06396126398070466,
+          "n": 1,
+          "engine_gain": 0.044536647036031995,
+          "engine_vs_own": -0.026117707879815974,
+          "engine_games": 1
+        },
+        {
+          "family": "Petrov's Defense",
+          "share": 0.06396126398070466,
+          "n": 1,
+          "engine_gain": 0.0240247702685491,
+          "engine_vs_own": -0.04662958464729887,
+          "engine_games": 1
+        },
+        {
+          "family": "English Opening",
+          "share": 0.059405843420259216,
+          "n": 6,
+          "score_pct": 0.4166666666666667,
+          "residual": -0.03258226672188483,
+          "edge": -0.0015661542623659928,
+          "vs_own_average": -0.10597643842009885,
+          "engine_gain": 0.01007860245724505,
+          "engine_vs_own": -0.060575752458602916,
+          "engine_games": 5
+        }
+      ]
+    }
+  },
+  "match_games": [
+    {
+      "white": "Sindarov, Javokhir",
+      "black": "Gukesh D",
+      "result": "1/2-1/2",
+      "eco": "C67",
+      "name": "Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense",
+      "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8"
+    },
+    {
+      "white": "Gukesh D",
+      "black": "Sindarov, Javokhir",
+      "result": "1/2-1/2",
+      "eco": "D02",
+      "name": "Queen's Pawn Game: London System",
+      "san": "1. d4 d5 2. Nf3 Nf6 3. Bf4 c5 4. e3 e6 5. Nbd2 Nc6 6. c3 Be7 7. Ne5 Qb6 8. Rb1 Nxe5"
+    },
+    {
+      "white": "Sindarov, Javokhir",
+      "black": "Gukesh D",
+      "result": "1/2-1/2",
+      "eco": "C67",
+      "name": "Ruy Lopez: Berlin Defense, Cordel Variation",
+      "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. d4 Be7 6. Qe2 Nd6 7. Bxc6 bxc6 8. dxe5 Nf5"
+    },
+    {
+      "white": "Gukesh D",
+      "black": "Sindarov, Javokhir",
+      "result": "1/2-1/2",
+      "eco": "C43",
+      "name": "Petrov's Defense: Modern Attack",
+      "san": "1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 d5 5. Be2 Nc6 6. O-O a6 7. Nc3 Be6 8. Be3 Be7"
+    },
+    {
+      "white": "Sindarov, Javokhir",
+      "black": "Gukesh D",
+      "result": "1-0",
+      "eco": "A05",
+      "name": "King's Indian Attack",
+      "san": "1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4"
+    }
+  ],
+  "elo_per_score": 998.8486286620885,
+  "shrinkage": {
+    "cells": 285,
+    "per_game_var": 0.08894058098736207,
+    "observed_var": 0.013490814782974633,
+    "noise_var": 0.013336657145990603,
+    "true_var": 0.00015415763698403,
+    "k": 400.0
+  },
+  "engine_shrinkage": {
+    "cells": 225,
+    "per_game_var": 0.017149156500144924,
+    "observed_var": 0.002888066895259477,
+    "noise_var": 0.0026082705883599586,
+    "true_var": 0.0002797963068995185,
+    "k": 61.291575611480795,
+    "es_k": 0.007504126256481591
+  },
+  "engine_backtest": {
+    "split": "2025.07.01",
+    "games": 890,
+    "train_k": 400.0,
+    "slope": 11.946866827131526,
+    "se": 19.8129187274806,
+    "x_sd": 0.0005047191393596558,
+    "same_game_gain_slope": 1.162101637144563,
+    "scale": 1.0
+  },
+  "edge_source": "engine"
+}

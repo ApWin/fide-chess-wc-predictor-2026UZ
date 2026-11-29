@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "time_control": "Classical",
+      "games": 3211,
+      "draw_rate_actual": 0.5958,
+      "white_win_2740": 0.2227,
+      "draw_2740": 0.6423,
+      "black_win_2740": 0.135
+    },
+    {
+      "time_control": "Rapid",
+      "games": 1073,
+      "draw_rate_actual": 0.4436,
+      "white_win_2740": 0.3108,
+      "draw_2740": 0.4712,
+      "black_win_2740": 0.2179
+    },
+    {
+      "time_control": "Blitz",
+      "games": 1114,
+      "draw_rate_actual": 0.3151,
+      "white_win_2740": 0.376,
+      "draw_2740": 0.3378,
+      "black_win_2740": 0.2861
+    }
+  ],
+  "meta": [
+    {
+      "label": "Built",
+      "value": "2026-11-29 18:18 UTC"
+    },
+    {
+      "label": "Input",
+      "value": "All games in the downloaded events where both players are 2550+"
+    },
+    {
+      "label": "game_model.py",
+      "value": "\"\"\"Single-game win/draw/loss model, fitted on elite games from the downloaded events.\n\nOrdered-logit form, the same shape most chess rating models use:\n    mu        = beta * (WhiteElo - BlackElo)/100 + white_adv\n    half_width = exp(a0 + a1 * (avgElo - 2700)/100)      # draws get more common as level rises\n    P(white wins) = sigmoid(mu - half_width)\n    P(black wins) = sigmoid(-mu - half_width)\n    P(draw)       = the rest\nFitted separately for classical, rapid and blitz. Parameters go to data/model_params.json.\n\"\"\"\nimport re\n\nimport numpy as np\nfrom scipy.optimize import minimize\nfrom scipy.special import expit\n\nfrom common import DATA, RAW, game_key, iter_raw_games, save_json, load_json, time_class, to_int\n\nMIN_ELO = 2550\n\n\ndef load_elite_games():\n    seen, rows = set(), []\n    for f in sorted(RAW.glob(\"*.pgn\")):\n        for h, body in iter_raw_games(f.read_text()):\n            res = h.get(\"Result\")\n            if res not in (\"1-0\", \"0-1\", \"1/2-1/2\"):\n                continue\n            we, be = to_int(h.get(\"WhiteElo\")), to_int(h.get(\"BlackElo\"))\n            if not we or not be or min(we, be) < MIN_ELO:\n                continue\n            if h.get(\"Variant\", \"Standard\").lower() not in (\"standard\", \"\") or \"FEN\" in h:\n                continue\n            moves = re.sub(r\"\\{[^}]*\\}|\\d+\\.+|\\s+\", \" \", body).split()\n            if len(moves) < 10:  # skip forfeits and pre-arranged draws\n                continue\n            key = game_key(h, body)\n            if key in seen:\n                continue\n            seen.add(key)\n            y = {\"1-0\": 2, \"1/2-1/2\": 1, \"0-1\": 0}[res]\n            rows.append((time_class(h, body), we, be, y, h.get(\"Date\", \"\")))\n    return rows\n\n\ndef probs(params, white_elo, black_elo):\n    beta, wadv, a0, a1 = params\n    white_elo, black_elo = np.asarray(white_elo, float), np.asarray(black_elo, float)\n    mu = beta * (white_elo - black_elo) / 100 + wadv\n    hw = np.exp(a0 + a1 * ((white_elo + black_elo) / 2 - 2700) / 100)\n    pw = expit(mu - hw)\n    pb = expit(-mu - hw)\n    return pw, 1 - pw - pb, pb\n\n\ndef fit(rows):\n    we = np.array([r[1] for r in rows], float)\n    be = np.array([r[2] for r in rows], float)\n    y = np.array([r[3] for r in rows])\n\n    def nll(p):\n        pw, pd, pb = probs(p, we, be)\n        pr = np.where(y == 2, pw, np.where(y == 1, pd, pb))\n        return -np.sum(np.log(np.clip(pr, 1e-9, 1)))\n\n    r = minimize(nll, x0=[0.5, 0.1, 0.5, 0.0], method=\"Nelder-Mead\",\n                 options={\"maxiter\": 4000, \"xatol\": 1e-6, \"fatol\": 1e-6})\n    return list(map(float, r.x)), float(r.fun) / len(y)\n\n\ndef main():\n    rows = load_elite_games()\n    params = {}\n    for tc in (\"classical\", \"rapid\", \"blitz\"):\n        sub = [r for r in rows if r[0] == tc]\n        if len(sub) < 200:\n            print(f\"{tc}: only {len(sub)} games, skipped\")\n            continue\n        p, ll = fit(sub)\n        y = np.array([r[3] for r in sub])\n        params[tc] = {\"beta\": p[0], \"white_adv\": p[1], \"a0\": p[2], \"a1\": p[3],\n                      \"n_games\": len(sub), \"log_loss\": ll,\n                      \"draw_rate_actual\": float(np.mean(y == 1)),\n                      \"white_score_actual\": float(np.mean(y / 2))}\n        pw, pd, pb = probs(p, [2740], [2740])\n        print(f\"{tc:9s} n={len(sub):5d}  actual draws {np.mean(y == 1):.1%}  \"\n              f\"| 2740 v 2740: W {pw[0]:.1%} D {pd[0]:.1%} L {pb[0]:.1%}\")\n        # calibration on expected score buckets\n        pw, pd, pb = probs(p, [r[1] for r in sub], [r[2] for r in sub])\n        exp_score = pw + pd / 2\n        for lo, hi in [(0, .4), (.4, .5), (.5, .6), (.6, 1)]:\n            m = (exp_score >= lo) & (exp_score < hi)\n            if m.sum() > 30:\n                print(f\"    expected {lo:.1f}-{hi:.1f}: predicted {exp_score[m].mean():.3f}\"\n                      f\"  actual {(y[m] / 2).mean():.3f}  (n={m.sum()})\")\n    old = load_json(DATA / \"model_params.json\", {})\n    old.update(params)\n    save_json(DATA / \"model_params.json\", old)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "type": "code",
+      "lang": "python"
+    }
+  ]
+}

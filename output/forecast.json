@@ -1,0 +1,626 @@
+{
+  "runs": {
+    "baseline": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.097545,
+        "sindarov": 0.902455
+      },
+      "p_tiebreak": 0.10334,
+      "p_win_in_classical": {
+        "gukesh": 0.06129,
+        "sindarov": 0.83537
+      },
+      "score_dist": {
+        "3.0": 0.00085,
+        "3.5": 0.005465,
+        "4.0": 0.022215,
+        "4.5": 0.065805,
+        "5.0": 0.13654,
+        "5.5": 0.203855,
+        "6.0": 0.22306,
+        "6.5": 0.177465,
+        "7.0": 0.10334,
+        "7.5": 0.043855,
+        "8.0": 0.013725,
+        "8.5": 0.003195
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {}
+    },
+    "time_pressure": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.080795,
+        "sindarov": 0.919205
+      },
+      "p_tiebreak": 0.090635,
+      "p_win_in_classical": {
+        "gukesh": 0.04933,
+        "sindarov": 0.860035
+      },
+      "score_dist": {
+        "3.0": 0.001125,
+        "3.5": 0.007325,
+        "4.0": 0.02774,
+        "4.5": 0.07708,
+        "5.0": 0.15139,
+        "5.5": 0.21203,
+        "6.0": 0.218315,
+        "6.5": 0.164845,
+        "7.0": 0.090635,
+        "7.5": 0.036015,
+        "8.0": 0.01066,
+        "8.5": 0.00228
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {
+        "gukesh": {
+          "white": -1.502571112266151,
+          "black": -1.502571112266151
+        },
+        "sindarov": {
+          "white": 8.79131081570219,
+          "black": 8.79131081570219
+        }
+      }
+    },
+    "openings": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.09918,
+        "sindarov": 0.90082
+      },
+      "p_tiebreak": 0.10441,
+      "p_win_in_classical": {
+        "gukesh": 0.06251,
+        "sindarov": 0.83308
+      },
+      "score_dist": {
+        "3.0": 0.00083,
+        "3.5": 0.005335,
+        "4.0": 0.021765,
+        "4.5": 0.064775,
+        "5.0": 0.13536,
+        "5.5": 0.20292,
+        "6.0": 0.22324,
+        "6.5": 0.17874,
+        "7.0": 0.10441,
+        "7.5": 0.0447,
+        "8.0": 0.013995,
+        "8.5": 0.003285
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {
+        "gukesh": {
+          "white": 0.6638252917762447,
+          "black": 0.2322965250918073
+        },
+        "sindarov": {
+          "white": -0.2322965250918073,
+          "black": -0.6638252917762447
+        }
+      }
+    },
+    "experience": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.098815,
+        "sindarov": 0.901185
+      },
+      "p_tiebreak": 0.104635,
+      "p_win_in_classical": {
+        "gukesh": 0.06206,
+        "sindarov": 0.833305
+      },
+      "score_dist": {
+        "3.0": 0.000845,
+        "3.5": 0.00514,
+        "4.0": 0.02139,
+        "4.5": 0.06442,
+        "5.0": 0.1348,
+        "5.5": 0.202945,
+        "6.0": 0.224205,
+        "6.5": 0.179465,
+        "7.0": 0.104635,
+        "7.5": 0.04439,
+        "8.0": 0.01395,
+        "8.5": 0.0032
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {
+        "gukesh": {
+          "white": 7.53851231173761,
+          "black": 7.53851231173761
+        },
+        "sindarov": {
+          "white": 6.673227690103624,
+          "black": 6.673227690103624
+        }
+      }
+    },
+    "combined": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.0837,
+        "sindarov": 0.9163
+      },
+      "p_tiebreak": 0.093295,
+      "p_win_in_classical": {
+        "gukesh": 0.050925,
+        "sindarov": 0.85578
+      },
+      "score_dist": {
+        "3.0": 0.00105,
+        "3.5": 0.006805,
+        "4.0": 0.026095,
+        "4.5": 0.074225,
+        "5.0": 0.148385,
+        "5.5": 0.210635,
+        "6.0": 0.220375,
+        "6.5": 0.16805,
+        "7.0": 0.093295,
+        "7.5": 0.037095,
+        "8.0": 0.0111,
+        "8.5": 0.00234
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {
+        "gukesh": {
+          "white": 6.699766491247703,
+          "black": 6.268237724563266
+        },
+        "sindarov": {
+          "white": 15.232241980714004,
+          "black": 14.800713214029567
+        }
+      }
+    },
+    "situations": {
+      "played": [
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1/2-1/2"
+        ],
+        [
+          "gukesh",
+          "sindarov",
+          "1/2-1/2"
+        ],
+        [
+          "sindarov",
+          "gukesh",
+          "1-0"
+        ]
+      ],
+      "ratings": {
+        "sindarov": {
+          "fide_id": "14205483",
+          "name": "Sindarov, Javokhir",
+          "standard": 2782,
+          "rapid": 2755,
+          "blitz": 2725
+        },
+        "gukesh": {
+          "fide_id": "46616543",
+          "name": "Gukesh D",
+          "standard": 2710,
+          "rapid": 2686,
+          "blitz": 2659
+        }
+      },
+      "p_win": {
+        "gukesh": 0.086295,
+        "sindarov": 0.913705
+      },
+      "p_tiebreak": 0.11056,
+      "p_win_in_classical": {
+        "gukesh": 0.047705,
+        "sindarov": 0.841735
+      },
+      "score_dist": {
+        "3.5": 0.00344,
+        "4.0": 0.01701,
+        "4.5": 0.0576,
+        "5.0": 0.133185,
+        "5.5": 0.211825,
+        "6.0": 0.2359,
+        "6.5": 0.18238,
+        "7.0": 0.11056,
+        "7.5": 0.036185,
+        "8.0": 0.00947,
+        "8.5": 0.00184
+      },
+      "schedule": [
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh",
+        "sindarov",
+        "gukesh"
+      ],
+      "adjustments": {
+        "gukesh": {
+          "white": 6.699766491247703,
+          "black": 6.268237724563266
+        },
+        "sindarov": {
+          "white": 15.232241980714004,
+          "black": 14.800713214029567
+        }
+      }
+    }
+  },
+  "situations": {
+    "headline": {
+      "after_loss_elo": 0.0,
+      "after_win_elo": 0.0,
+      "must_win_ratio": null
+    },
+    "face_value": {
+      "after_loss_elo": 19.70012301035043,
+      "after_win_elo": -13.3928087691918,
+      "must_win_ratio": {
+        "leader": 0.9290834749998502,
+        "draw": 0.9506518162125174,
+        "trailer": 1.292278168745261
+      }
+    }
+  },
+  "adjustments": {
+    "time_pressure": {
+      "gukesh": {
+        "white": -1.502571112266151,
+        "black": -1.502571112266151
+      },
+      "sindarov": {
+        "white": 8.79131081570219,
+        "black": 8.79131081570219
+      }
+    },
+    "openings": {
+      "gukesh": {
+        "white": 0.6638252917762447,
+        "black": 0.2322965250918073
+      },
+      "sindarov": {
+        "white": -0.2322965250918073,
+        "black": -0.6638252917762447
+      }
+    },
+    "experience": {
+      "gukesh": {
+        "white": 7.53851231173761,
+        "black": 7.53851231173761
+      },
+      "sindarov": {
+        "white": 6.673227690103624,
+        "black": 6.673227690103624
+      }
+    },
+    "combined": {
+      "gukesh": {
+        "white": 6.699766491247703,
+        "black": 6.268237724563266
+      },
+      "sindarov": {
+        "white": 15.232241980714004,
+        "black": 14.800713214029567
+      }
+    },
+    "situations": {
+      "gukesh": {
+        "white": 6.699766491247703,
+        "black": 6.268237724563266
+      },
+      "sindarov": {
+        "white": 15.232241980714004,
+        "black": 14.800713214029567
+      }
+    }
+  }
+}

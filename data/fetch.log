@@ -1,0 +1,94 @@
+illegal san: '0-0' in rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 while parsing <Game at 0x10b6a2420 ('Deuer, Marius' vs. 'Vetokhin, Savva', '2025.04.26' at 'https://lichess.org/broadcast/menorca-open-2025-open/round-7/CEDItKPC/oBO0wSXy')>
+98 broadcast events to scan
+  scanned 20/98
+  scanned 40/98
+  scanned 60/98
+  scanned 80/98
+
+Saved 757 unique games to data/games.pgn
+    9  classical  2023 London Chess Classic
+    7  classical  2023 TePe Sigeman & Co
+    9  classical  2023 WR Chess Masters
+    3  rapid      2023 WR Chess Masters
+   18  blitz      2024 Superbet Poland Rapid & Blitz
+    9  rapid      2024 Superbet Poland Rapid & Blitz
+    9  classical  30th Abu Dhabi Chess Festival 2024 | Masters
+    9  classical  3rd International President Cup Tashkent 2024
+   20  classical  45th Chess Olympiad Budapest 2024 | Open I
+   21  classical  46th FIDE Chess Olympiad Samarkand 2026 | Open | Matches 1-12
+    3  rapid      9th ProBiz Cup
+    7  classical  Chennai Grand Masters 2023
+    7  classical  Chennai Grand Masters 2026
+    8  classical  Dubai Open 2023 - Group A
+    1  unknown    Dubai Open 2023 - Group A
+    5  classical  European Chess Club Cup 2025 | Open Matches 1-16
+   14  classical  European Chess Club Cup | Open
+   14  classical  FIDE Candidates 2024 | Open
+   14  classical  FIDE Candidates 2026: Open
+    2  classical  FIDE Grand Swiss 2023
+   22  classical  FIDE Grand Swiss 2025 | Open
+   14  classical  FIDE World Championship 2024
+    2  classical  FIDE World Chess Championship 2026
+   18  classical  FIDE World Cup 2023 Open Section
+    4  rapid      FIDE World Cup 2023 Open Section
+    2  classical  FIDE World Cup 2025 | Finals
+    2  rapid      FIDE World Cup 2025 | Finals
+    2  classical  FIDE World Cup 2025 | Quarterfinals
+    4  rapid      FIDE World Cup 2025 | Quarterfinals
+    4  classical  FIDE World Cup 2025 | Round 2
+    4  classical  FIDE World Cup 2025 | Round 3
+    2  classical  FIDE World Cup 2025 | Round 4
+    2  rapid      FIDE World Cup 2025 | Round 4
+    2  classical  FIDE World Cup 2025 | Round 5
+    2  classical  FIDE World Cup 2025 | Semifinals
+    1  rapid      FIDE World Cup 2025 | Semifinals
+    1  unknown    FIDE World Cup 2025 | Semifinals
+    8  blitz      FIDE World Rapid & Blitz Team Championships 2025 | Blitz (Knockout Stage)
+   10  blitz      FIDE World Rapid & Blitz Team Championships 2025 | Blitz (Pool C)
+   12  rapid      FIDE World Rapid & Blitz Team Championships 2025 | Rapid (Matches 1-10)
+   18  blitz      GCT: 2025 SuperUnited Rapid & Blitz Croatia
+    9  rapid      GCT: 2025 SuperUnited Rapid & Blitz Croatia
+    9  classical  GCT: 2025 Superbet Classic Romania
+   18  blitz      GCT: Saint Louis Rapid & Blitz 2025
+    9  rapid      GCT: Saint Louis Rapid & Blitz 2025
+   18  blitz      GCT: Saint Louis Rapid & Blitz 2026 | Blitz
+    9  rapid      GCT: Saint Louis Rapid & Blitz 2026 | Rapid
+    9  classical  GCT: Sinquefield Cup 2025 | Sinquefield Cup
+    9  classical  GCT: Sinquefield Cup 2026
+    9  classical  GCT: Super Chess Classic Romania 2026
+   18  blitz      GCT: Super Rapid & Blitz Croatia 2026 | Blitz
+    9  rapid      GCT: Super Rapid & Blitz Croatia 2026 | Rapid
+   34  blitz      GCT: Super Rapid & Blitz Poland 2026 | Blitz
+   17  rapid      GCT: Super Rapid & Blitz Poland 2026 | Rapid
+    4  blitz      Global Chess League 2025 | Finals
+    4  rapid      Global Chess League 2025 | Finals
+   19  rapid      Global Chess League 2025 | Round-Robin
+    1  unknown    Global Chess League 2025 | Round-Robin
+    6  blitz      Gukesh vs Duda (Katowice 2025) | Gukesh vs Duda
+    4  blitz      Menorca Open 2023
+    5  classical  Menorca Open 2023
+    2  blitz      Norway Chess 2025 | Open
+   10  classical  Norway Chess 2025 | Open
+    2  blitz      Norway Chess 2026 | Combined Boards
+   10  classical  Norway Chess 2026 | Combined Boards
+    4  blitz      Norway Chess 2026 | Open
+   10  classical  Norway Chess 2026 | Open
+    9  classical  Prague International Chess Festival 2026 | Masters
+   18  classical  Qatar Masters 2023
+   17  classical  Sharjah Masters 2023
+   18  blitz      SuperUnited Croatia 2024 | Blitz
+    9  rapid      SuperUnited Croatia 2024 | Rapid
+    8  classical  Superbet Romania Chess Classic 2024
+    3  rapid      Superbet Romania Chess Classic 2024
+    1  unknown    Superbet Romania Chess Classic 2024
+    3  blitz      Tata Steel Chess 2025 | Masters
+   13  classical  Tata Steel Chess 2025 | Masters
+   25  classical  Tata Steel Chess 2026 | Masters
+    5  blitz      Tata Steel Masters 2024
+   13  classical  Tata Steel Masters 2024
+    7  classical  TePe Sigeman & Co Chess Tournament 2025
+    8  blitz      USA vs Uzbekistan - WR Chess Rapid & Blitz Miami 2026
+    4  rapid      USA vs Uzbekistan - WR Chess Rapid & Blitz Miami 2026
+   10  rapid      V Open Chess Menorca 2026 | Masters
+    1  blitz      WR Chess Masters Cup 2024
+    2  rapid      WR Chess Masters Cup 2024

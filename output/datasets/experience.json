@@ -1,0 +1,102 @@
+{
+  "rows": [
+    {
+      "key": "gukesh",
+      "player": "Gukesh",
+      "stakes": "All big events",
+      "games": 54,
+      "vs_rating_elo": 16.0,
+      "ordinary_games": 182,
+      "ordinary_vs_rating_elo": 12.0,
+      "difference_elo": 4.0,
+      "weight": 0.399,
+      "adj_elo": 7.5,
+      "adj_elo_unscaled": 11.2
+    },
+    {
+      "key": "gukesh_candidates",
+      "player": "Gukesh",
+      "stakes": "Candidates",
+      "games": 14,
+      "vs_rating_elo": 144.0
+    },
+    {
+      "key": "gukesh_grand_swiss",
+      "player": "Gukesh",
+      "stakes": "Grand Swiss",
+      "games": 12,
+      "vs_rating_elo": -89.0
+    },
+    {
+      "key": "gukesh_title_match",
+      "player": "Gukesh",
+      "stakes": "Title match 2024",
+      "games": 14,
+      "vs_rating_elo": -19.0
+    },
+    {
+      "key": "gukesh_world_cup",
+      "player": "Gukesh",
+      "stakes": "World Cup",
+      "games": 14,
+      "vs_rating_elo": 11.0
+    },
+    {
+      "key": "sindarov",
+      "player": "Sindarov",
+      "stakes": "All big events",
+      "games": 46,
+      "vs_rating_elo": 81.0,
+      "ordinary_games": 93,
+      "ordinary_vs_rating_elo": 75.0,
+      "difference_elo": 6.0,
+      "weight": 0.33,
+      "adj_elo": 6.7,
+      "adj_elo_unscaled": 9.9
+    },
+    {
+      "key": "sindarov_candidates",
+      "player": "Sindarov",
+      "stakes": "Candidates",
+      "games": 14,
+      "vs_rating_elo": 218.0
+    },
+    {
+      "key": "sindarov_grand_swiss",
+      "player": "Sindarov",
+      "stakes": "Grand Swiss",
+      "games": 12,
+      "vs_rating_elo": -23.0
+    },
+    {
+      "key": "sindarov_world_cup",
+      "player": "Sindarov",
+      "stakes": "World Cup",
+      "games": 20,
+      "vs_rating_elo": 47.0
+    },
+    {
+      "key": "elite",
+      "player": "Elite average",
+      "stakes": "All big events",
+      "difference_elo": -24.0,
+      "players_checked": 68
+    }
+  ],
+  "meta": [
+    {
+      "label": "Built",
+      "value": "2026-11-29 18:18 UTC"
+    },
+    {
+      "label": "Input",
+      "value": "Classical games by 2550+ players against 2400+ opponents in the downloaded events. Big events: Candidates 2024 and 2026, World Cups 2023 and 2025, Grand Swiss 2023 and 2025, the 2024 title match. The current match is left out."
+    },
+    {
+      "label": "experience.py",
+      "value": "\"\"\"Big-stage experience: does a player do better or worse in the highest-stakes events than usual?\n\nA title match can't be measured directly: Gukesh has played one, Sindarov none, and the data starts in 2023.\nThe closest thing we can measure is each player's record in the events where the most is at stake\n(Candidates, World Cups, Grand Swiss, the 2024 title match) compared with their own record everywhere else.\n\nFor each player: score vs rating expectation in high-stakes classical games minus the same in ordinary\nclassical games. Taking the difference keeps general form out of it. Empirical Bayes over elite players\nwith enough games of both kinds says how much of the spread between players is real; each player's own\nnumber is shrunk accordingly. The average big-stage effect applies to both players, so only each player's\ndeviation from it enters the match.\n\nBacktest, as for the other features: measured on games before October 2025, checked on high-stakes games\nafter it (World Cup 2025, Candidates 2026). The split is later than for the other features because before\nJuly 2025 only 9 elite players have enough big-event games; it was chosen on game counts alone. The forecast keeps the share of the\nadjustment that engine_data.calibration_scale allows.\n\nOutput: output/experience.json\n\"\"\"\nfrom collections import defaultdict\n\nimport numpy as np\n\nimport engine_data\nfrom common import DATA, OUT, PLAYERS, game_key, load_json, player_key, save_json\nfrom game_model import probs\nfrom situations import SCORE, _events\n\nMIN_ELO = 2550       # the player\nMIN_OPP = 2400       # their opponent\nSPLIT = \"2025.10.01\"  # later than the other backtests: before July 2025 only 9 players have enough big-event games\nMATCH_TAG = \"2026\"   # the current title match is left out: it is what we are forecasting\n\n\ndef stakes(name):\n    n = name.lower()\n    if \"candidates\" in n:\n        return \"candidates\"\n    if \"world cup\" in n and \"team\" not in n:\n        return \"world_cup\"\n    if \"grand swiss\" in n:\n        return \"grand_swiss\"\n    # Broadcast names vary (\"FIDE World Championship 2024\", \"FIDE World Chess Championship 2026\").\n    if \"world\" in n and \"championship\" in n and \"team\" not in n and \"rapid\" not in n and \"blitz\" not in n:\n        return None if MATCH_TAG in n else \"title_match\"\n    return \"ordinary\"\n\n\ndef collect(params):\n    p = [params[x] for x in (\"beta\", \"white_adv\", \"a0\", \"a1\")]\n    rows, seen = [], set()\n    for name, games in _events():\n        st = stakes(name)\n        if st is None:\n            continue\n        for h, body, we, be in games:\n            key = game_key(h, body)\n            pw, pd, _ = probs(p, [we], [be])\n            exp_w = float(pw[0] + pd[0] / 2)\n            s_w = SCORE[h[\"Result\"]]\n            for side, elo, oelo, s, e, opp in ((\"White\", we, be, s_w, exp_w, \"Black\"),\n                                               (\"Black\", be, we, 1 - s_w, 1 - exp_w, \"White\")):\n                if elo < MIN_ELO or oelo < MIN_OPP or (key, side) in seen:\n                    continue\n                seen.add((key, side))\n                who = h.get(side)\n                rows.append({\"id\": player_key(who) or who, \"name\": who, \"opp_id\": player_key(h.get(opp)) or h.get(opp),\n                             \"colour\": side.lower(), \"high\": st != \"ordinary\", \"stakes\": st, \"residual\": s - e,\n                             \"date\": h.get(\"Date\", \"\"), \"event\": name})\n    return rows\n\n\ndef player_effects(rows, min_high=10, min_ord=20):\n    \"\"\"Per player: big-stage minus ordinary residual, its noise, and the empirical-Bayes shrinkage.\"\"\"\n    s2 = float(np.var([r[\"residual\"] for r in rows]))\n    by = defaultdict(lambda: {\"high\": [], \"ord\": []})\n    for r in rows:\n        by[r[\"id\"]][\"high\" if r[\"high\"] else \"ord\"].append(r[\"residual\"])\n    est = {}\n    for who, d in by.items():\n        if not d[\"high\"] or not d[\"ord\"]:\n            continue\n        nh, no = len(d[\"high\"]), len(d[\"ord\"])\n        est[who] = {\"high_games\": nh, \"ord_games\": no, \"res_high\": float(np.mean(d[\"high\"])),\n                    \"res_ord\": float(np.mean(d[\"ord\"])), \"diff\": float(np.mean(d[\"high\"]) - np.mean(d[\"ord\"])),\n                    \"noise\": s2 * (1 / nh + 1 / no)}\n    pool = [v for k, v in est.items() if k not in PLAYERS and v[\"high_games\"] >= min_high and v[\"ord_games\"] >= min_ord]\n    if len(pool) < 10:\n        return None\n    vals = np.array([v[\"diff\"] for v in pool])\n    obs, nz = float(np.var(vals)), float(np.mean([v[\"noise\"] for v in pool]))\n    tau2 = max(obs - nz, 0.0)\n    mu = float(vals.mean())\n    for v in est.values():\n        v[\"weight\"] = tau2 / (tau2 + v[\"noise\"]) if tau2 > 0 else 0.0\n        v[\"dev_shrunk\"] = v[\"weight\"] * (v[\"diff\"] - mu)   # score per game, relative to the average player\n    return {\"players\": len(pool), \"observed_var\": obs, \"noise_var\": nz, \"true_var\": tau2,\n            \"real_share\": tau2 / obs if obs else 0.0, \"mean\": mu, \"est\": est}\n\n\ndef backtest(rows):\n    train = [r for r in rows if r[\"date\"] < SPLIT and not r[\"date\"].startswith(\"?\")]\n    test = [r for r in rows if r[\"date\"] >= SPLIT and not r[\"date\"].startswith(\"?\") and r[\"high\"]\n            and r[\"colour\"] == \"white\"]\n    pe = player_effects(train)\n    if not pe:\n        return None\n    xs, ys = [], []\n    for r in test:\n        w, b = pe[\"est\"].get(r[\"id\"]), pe[\"est\"].get(r[\"opp_id\"])\n        if not w and not b:\n            continue\n        xs.append((w[\"dev_shrunk\"] if w else 0.0) - (b[\"dev_shrunk\"] if b else 0.0))\n        ys.append(r[\"residual\"])\n    x, y = np.array(xs), np.array(ys)\n    if len(y) < 50 or x.std() == 0:\n        return {\"games\": len(y), \"slope\": 1.0, \"se\": float(\"inf\"), \"x_sd\": float(x.std()) if len(x) else 0.0,\n                \"train_players\": pe[\"players\"]}\n    X = np.column_stack([np.ones(len(y)), x])\n    beta, *_ = np.linalg.lstsq(X, y, rcond=None)\n    resid = y - X @ beta\n    cov = np.linalg.inv(X.T @ X) * resid.var(ddof=2)\n    return {\"games\": len(y), \"slope\": float(beta[1]), \"se\": float(np.sqrt(cov[1, 1])), \"x_sd\": float(x.std()),\n            \"train_players\": pe[\"players\"], \"train_real_share\": pe[\"real_share\"]}\n\n\ndef main():\n    params = load_json(DATA / \"model_params.json\")\n    from time_pressure import elo_per_score\n    k_elo = elo_per_score(params[\"classical\"])\n    rows = collect(params[\"classical\"])\n    pe = player_effects(rows)\n    bt = backtest(rows)\n    bt[\"scale\"] = engine_data.calibration_scale(bt[\"slope\"], bt[\"se\"])\n    print(f\"{len(rows)} player-games ({sum(r['high'] for r in rows)} high-stakes) by {MIN_ELO}+ players \"\n          f\"against {MIN_OPP}+ opponents\")\n    print(f\"Big-stage minus ordinary, over {pe['players']} elite players: average {pe['mean'] * k_elo:+.0f} Elo; \"\n          f\"spread observed {pe['observed_var']:.4f}, luck {pe['noise_var']:.4f} -> real share {pe['real_share']:.0%}\")\n    print(f\"Backtest ({bt['games']} high-stakes games after {SPLIT}): slope {bt['slope']:.2f} +- {bt['se']:.2f} \"\n          f\"-> keep {bt['scale']:.0%}\")\n    players = {}\n    for k in PLAYERS:\n        v = pe[\"est\"].get(k)\n        if not v:\n            continue\n        by_stakes = defaultdict(list)\n        for r in rows:\n            if r[\"id\"] == k and r[\"high\"]:\n                by_stakes[r[\"stakes\"]].append(r[\"residual\"])\n        adj = v[\"dev_shrunk\"] * k_elo * bt[\"scale\"]\n        players[k] = {**v, \"adj_elo\": adj, \"adj_elo_unscaled\": v[\"dev_shrunk\"] * k_elo,\n                      \"by_stakes\": {s: {\"games\": len(x), \"res\": float(np.mean(x))} for s, x in by_stakes.items()}}\n        print(f\"  {PLAYERS[k]}: big stage {v['res_high'] * k_elo:+.0f} Elo vs rating over {v['high_games']} games, \"\n              f\"ordinary {v['res_ord'] * k_elo:+.0f} over {v['ord_games']}; difference {v['diff'] * k_elo:+.0f}, \"\n              f\"weight {v['weight']:.0%} -> adjustment {adj:+.1f} Elo per game\")\n        for s, x in players[k][\"by_stakes\"].items():\n            print(f\"      {s}: {x['games']} games, {x['res'] * k_elo:+.0f} Elo vs rating\")\n    save_json(OUT / \"experience.json\", {\n        \"elo_per_score\": k_elo, \"shrinkage\": {kk: vv for kk, vv in pe.items() if kk != \"est\"},\n        \"backtest\": bt, \"players\": players, \"split\": SPLIT, \"n_rows\": len(rows),\n        \"n_high\": sum(r[\"high\"] for r in rows)})\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "type": "code",
+      "lang": "python"
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .fc { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1000px; }
+  .fc h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0; text-wrap: balance; }
+  .fc h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .fc h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .fc p { margin: 0; max-width: 70ch; line-height: 1.55; }
+  .fc-head, .fc-section, .fc-block { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .fc-block { gap: var(--cds-gap-sm); min-width: 0; }
+  .fc-take { font-size: var(--cds-font-size-heading); line-height: 1.45; }
+  .fc-meta { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fc-muted { color: var(--color-fg-muted); }
+  .fc-caption { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .fc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .fc-card-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fc-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .fc-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--cds-gap-xl) var(--cds-gap-lg); }
+  .fc-chart { position: relative; width: 100%; min-height: 160px; }
+  .fc-chart svg { display: block; width: 100%; overflow: visible; }
+  .fc-chart text { font-family: var(--font-anthropic-sans); }
+  .fc-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .fc-axis path { display: none; }
+  .fc-axis line { stroke: var(--cds-chart-axis); }
+  .fc-gridlines line { stroke: var(--cds-chart-grid); }
+  .fc-gridlines path { display: none; }
+  .fc-lab { fill: var(--color-fg); font-size: var(--cds-font-size-caption); }
+  .fc-lab-strong { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+  .fc-val { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fc-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+  .fc-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; }
+  .fc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .fc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .fc-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+  .fc-table-wrap { overflow-x: auto; }
+  .fc-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .fc-table th, .fc-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .fc-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .fc-table .n { text-align: right; white-space: nowrap; }
+  .fc-table .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-fg-muted); }
+  .fc-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .fc-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .fc-details[open] > summary { margin-bottom: var(--cds-gap-md); }
+  .fc-details > div { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+</style>
+
+<div class="fc">
+  <header class="fc-head" id="top">
+    <h1>Gukesh vs Sindarov: who wins the 2026 title?</h1>
+    <p class="fc-take" id="takeaway">
+      <span data-fav="sindarov">Sindarov is the favourite. The challenger wins the match in <b class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_win" data-where="run=combined" data-fmt="pct">—</b> of simulated matches (<span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_win" data-where="run=baseline" data-fmt="pct">—</span> on ratings alone).</span>
+      <span data-fav="gukesh" hidden>Gukesh is the favourite. The champion keeps the title in <b class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="gukesh_win" data-where="run=combined" data-fmt="pct">—</b> of simulated matches (<span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="gukesh_win" data-where="run=baseline" data-fmt="pct">—</span> on ratings alone).</span><span data-draw="fav"></span>
+    </p>
+    <p class="fc-meta">
+      <span>Geneva, 24 Nov – 12 Dec 2026 · 14 classical games</span>
+      <span>FIDE classical: Sindarov <b class="dash-skeleton" data-draw="cell" data-source="ratings" data-field="classical" data-where="key=sindarov" data-fmt="int">—</b>, Gukesh <b class="dash-skeleton" data-draw="cell" data-source="ratings" data-field="classical" data-where="key=gukesh" data-fmt="int">—</b></span>
+      <span>200,000 simulated matches per model</span>
+    </p>
+  </header>
+
+  <section class="fc-cards" id="cards" aria-label="Headline numbers">
+    <div class="fc-card" id="card-score">
+      <span class="fc-card-label">Score so far (Gukesh–Sindarov)</span>
+      <span class="fc-big"><span class="dash-skeleton" data-draw="cell" data-source="match_score" data-field="gukesh" data-row="0" data-fmt="pts">—</span>–<span class="dash-skeleton" data-draw="cell" data-source="match_score" data-field="sindarov" data-row="0" data-fmt="pts">—</span></span>
+      <span class="fc-caption">after <span class="dash-skeleton" data-draw="cell" data-source="match_score" data-field="games" data-row="0" data-fmt="int">—</span> of 14 games</span>
+    </div>
+    <div class="fc-card" id="card-sindarov">
+      <span class="fc-card-label"><i class="fc-sw" data-series="0"></i> Sindarov wins the match</span>
+      <span class="fc-big dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_win" data-where="run=combined" data-fmt="pct">—</span>
+      <span class="fc-caption">Ratings only: <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_win" data-where="run=baseline" data-fmt="pct">—</span></span>
+    </div>
+    <div class="fc-card" id="card-gukesh">
+      <span class="fc-card-label"><i class="fc-sw" data-series="1"></i> Gukesh wins the match</span>
+      <span class="fc-big dash-skeleton" data-draw="cell" data-source="forecast" data-field="gukesh_win" data-where="run=combined" data-fmt="pct">—</span>
+      <span class="fc-caption">Ratings only: <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="gukesh_win" data-where="run=baseline" data-fmt="pct">—</span></span>
+    </div>
+    <div class="fc-card" id="card-tiebreak">
+      <span class="fc-card-label">Goes to rapid/blitz tiebreaks</span>
+      <span class="fc-big dash-skeleton" data-draw="cell" data-source="forecast" data-field="tiebreak" data-where="run=combined" data-fmt="pct">—</span>
+      <span class="fc-caption">Ratings only: <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="tiebreak" data-where="run=baseline" data-fmt="pct">—</span></span>
+    </div>
+  </section>
+
+  <section class="fc-section" id="models">
+    <h2>How each feature moves the forecast</h2>
+    <p>Each feature becomes an Elo adjustment per game. Time pressure is worth <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_adj_elo" data-where="run=time_pressure" data-fmt="signed1">—</span> Elo per game to Sindarov and <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="gukesh_adj_elo" data-where="run=time_pressure" data-fmt="signed1">—</span> to Gukesh. The opening matchup is worth <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_adj_elo" data-where="run=openings" data-fmt="signed1">—</span> to Sindarov; the openings section explains why it is so small. Big-stage experience gives both players a similar boost, so it changes nothing. The last row adds match-situation effects at face value. None is reliable enough for the headline (see Match situations).</p>
+    <div class="fc-legend"><span><i class="fc-sw" data-series="0"></i>Sindarov wins</span><span><i class="fc-sw" data-series="1"></i>Gukesh wins</span></div>
+    <div class="fc-chart dash-skeleton" id="models-chart" data-draw="models" data-source="forecast" style="min-height: 250px"></div>
+  </section>
+
+  <section class="fc-section" id="scores">
+    <h2>Final score after 14 classical games</h2>
+    <p class="fc-muted">Gukesh's points first, from the full model. A 7–7 score goes to two rapid games, then two blitz games, then sudden-death blitz.</p>
+    <div class="fc-legend"><span><i class="fc-sw" data-series="0"></i>Sindarov wins</span><span><i class="fc-sw" data-series="1"></i>Gukesh wins</span><span><i class="fc-sw"></i>Tiebreaks</span></div>
+    <div class="fc-chart dash-skeleton" id="scores-chart" data-draw="scores" data-source="score_dist" style="min-height: 240px"></div>
+  </section>
+
+  <section class="fc-section" id="time-pressure">
+    <h2>Time pressure</h2>
+    <p>Time trouble here means a player's clock dropped under 10 minutes. Each player is compared with their own opponents in the same games, which cancels out differences in time control between events. Sindarov is in time trouble in <span class="dash-skeleton" data-draw="cell" data-source="time_pressure" data-field="tt_rate" data-where="key=sindarov" data-fmt="pct0">—</span> of classical games, against <span class="dash-skeleton" data-draw="cell" data-source="time_pressure" data-field="opp_tt_rate" data-where="key=sindarov" data-fmt="pct0">—</span> for those opponents. Gukesh is in time trouble in <span class="dash-skeleton" data-draw="cell" data-source="time_pressure" data-field="tt_rate" data-where="key=gukesh" data-fmt="pct0">—</span>, against <span class="dash-skeleton" data-draw="cell" data-source="time_pressure" data-field="opp_tt_rate" data-where="key=gukesh" data-fmt="pct0">—</span>.</p>
+    <div class="fc-grid2">
+      <div class="fc-block" id="tt-block">
+        <h3>Games with under 10 minutes left</h3>
+        <div class="fc-chart dash-skeleton" id="tt-chart" data-draw="tt" data-source="time_pressure" style="min-height: 190px"></div>
+      </div>
+      <div class="fc-block" id="clock-block">
+        <h3>Median minutes left on the clock</h3>
+        <div class="fc-chart dash-skeleton" id="clock-chart" data-draw="clock" data-source="time_pressure" style="min-height: 210px"></div>
+      </div>
+    </div>
+    <div class="fc-table-wrap" id="tp-table">
+      <table class="fc-table" data-source="time_pressure" data-row-key="key">
+        <thead><tr>
+          <th data-field="player">Player</th>
+          <th data-field="games" class="n" data-fmt="int">Classical games</th>
+          <th data-field="tt_rate" class="n" data-fmt="pct0">In time trouble</th>
+          <th data-field="opp_tt_rate" class="n" data-fmt="pct0">Opponents in time trouble</th>
+          <th data-field="clock_move40_min" class="n" data-fmt="num1">Minutes left at move 40</th>
+          <th data-field="opening_time_min" class="n" data-fmt="num1">Minutes on moves 1–15</th>
+          <th data-field="score_vs_exp_tt" class="n" data-fmt="signed3">Score vs rating, time trouble</th>
+          <th data-field="score_vs_exp_no_tt" class="n" data-fmt="signed3">Score vs rating, otherwise</th>
+          <th data-field="adj_elo" class="n" data-fmt="signed1">Forecast adjustment (Elo)</th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+    <p>Is the difference a habit or luck? Across <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="players" data-where="key=tt_frequency" data-fmt="int">—</span> elite players, <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=tt_frequency" data-fmt="pct0">—</span> of the spread in how often players get into time trouble is real, so each player's own rate counts almost fully. How much a player's results suffer once in time trouble is a different story: the real share there is <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=tt_cost" data-fmt="pct0">—</span>. The forecast rewards Sindarov for getting into time trouble less often, not for handling it better.</p>
+    <div class="fc-block" id="quality-block">
+      <h3>Do moves get worse as the clock runs down?</h3>
+      <p class="fc-caption">Share of moves that are mistakes, by time left before the move. Stockfish 19 checked every move from move 16 on in about 2,400 classical games: all games between 2600+ players in the data, plus all of Gukesh's and Sindarov's. A mistake is a move that drops 5% or more of expected score.</p>
+      <div class="fc-legend"><span><i class="fc-sw" data-series="0"></i>Sindarov</span><span><i class="fc-sw" data-series="1"></i>Gukesh</span><span><i class="fc-sw"></i>Elite average</span></div>
+      <div class="fc-chart dash-skeleton" id="quality-chart" data-draw="quality" data-source="move_quality" style="min-height: 230px"></div>
+    </div>
+    <p>Mistakes become more common for everyone as the clock runs down. With more than 30 minutes left, Sindarov makes a mistake on <span class="dash-skeleton" data-draw="cell" data-source="move_quality" data-field="mistake_rate" data-where="key=sindarov&amp;clock=More than 30 min" data-fmt="pct">—</span> of moves and Gukesh on <span class="dash-skeleton" data-draw="cell" data-source="move_quality" data-field="mistake_rate" data-where="key=gukesh&amp;clock=More than 30 min" data-fmt="pct">—</span>. That gap is general accuracy, not time pressure, and it is part of why Sindarov is the higher-rated player.</p>
+    <p>The chart also mixes in how hard the positions are, because players run short of time in the positions that make them think. Comparing each player's moves with under 10 minutes left against their own other moves in the same game, the typical elite player loses no extra expected score (<span class="dash-skeleton" data-draw="cell" data-source="time_pressure" data-field="eng_extra_per_move" data-where="key=elite" data-fmt="per100s">—</span> points per 100 moves). Only <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=tt_quality" data-fmt="pct0">—</span> of the spread between players is real. Habits measured before July 2025 also failed to predict later results (see the backtest under "How the forecast works"). So move quality in time trouble adds nothing to the forecast.</p>
+  </section>
+
+  <section class="fc-section" id="openings">
+    <h2>Openings</h2>
+    <p>Each player's repertoire as White and as Black, from games since 2023, is walked move by move against the other's. Recent games count more, and games from this match count three times. Where a player has little history in a position, the choice falls back on what elite players play there.</p>
+    <div class="fc-grid2">
+      <div class="fc-block" id="families-gukesh">
+        <h3>Gukesh with White: likely openings</h3>
+        <div class="fc-chart dash-skeleton" data-draw="families" data-pairing="Gukesh White" data-source="opening_families" style="min-height: 280px"></div>
+      </div>
+      <div class="fc-block" id="families-sindarov">
+        <h3>Sindarov with White: likely openings</h3>
+        <div class="fc-chart dash-skeleton" data-draw="families" data-pairing="Sindarov White" data-source="opening_families" style="min-height: 280px"></div>
+      </div>
+    </div>
+    <p>Does either player come out of these openings better? Past results barely answer that. Across <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="players" data-where="key=opening_edge" data-fmt="int">—</span> player-and-opening combinations among elite players, only <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=opening_edge" data-fmt="pct0">—</span> of the spread in results is real.</p>
+    <p>Stockfish's evaluation after move 20 is a sharper test, and there <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=opening_engine" data-fmt="pct0">—</span> of the spread is real. The forecast therefore uses each player's expected score after move 20, by opening and colour, measured against their own average with that colour. For these two players the edges are small. Across the likely openings they net out at <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_adj_elo" data-where="run=openings" data-fmt="signed1">—</span> Elo per game for Sindarov.</p>
+    <div class="fc-block" id="lines">
+      <h3>Most likely lines</h3>
+      <div class="fc-table-wrap">
+        <table class="fc-table" data-source="opening_lines" data-row-key="pairing,opening">
+          <thead><tr>
+            <th data-field="pairing">White</th>
+            <th data-field="opening">Opening</th>
+            <th data-field="moves" data-cls="mono">Moves</th>
+            <th data-field="probability" class="n" data-fmt="pct">Chance</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="fc-block" id="match-games">
+      <h3>Games played in the match</h3>
+      <div class="fc-table-wrap">
+        <table class="fc-table" data-source="match_games" data-row-key="game">
+          <thead><tr>
+            <th data-field="game" class="n" data-fmt="int">Game</th>
+            <th data-field="white">White</th>
+            <th data-field="black">Black</th>
+            <th data-field="result">Result</th>
+            <th data-field="opening">Opening</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc-section" id="experience">
+    <h2>Big-stage experience</h2>
+    <p>Gukesh is playing his second title match and Sindarov his first. Title-match experience itself can't be measured from this data: there are only two players, one earlier match, and the games start in 2023. The closest measurable thing is how each player does in the events with the most at stake (Candidates, World Cups, Grand Swiss and the 2024 title match), compared with their own results everywhere else.</p>
+    <p>In big events, the typical elite player scores <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="difference_elo" data-where="key=elite" data-fmt="signed0">—</span> Elo compared with their own ordinary events. Both players hold up better than that. Gukesh scores <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="vs_rating_elo" data-where="key=gukesh" data-fmt="signed0">—</span> Elo against his rating in big events and <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="ordinary_vs_rating_elo" data-where="key=gukesh" data-fmt="signed0">—</span> elsewhere. Sindarov scores <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="vs_rating_elo" data-where="key=sindarov" data-fmt="signed0">—</span> and <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="ordinary_vs_rating_elo" data-where="key=sindarov" data-fmt="signed0">—</span>.</p>
+    <p>Across <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="players_checked" data-where="key=elite" data-fmt="int">—</span> elite players, <span class="dash-skeleton" data-draw="cell" data-source="signal_check" data-field="real_share" data-where="key=big_stage" data-fmt="pct0">—</span> of the spread in big-event performance is real, so each player's own record counts partly. Since both are about equally above average, each gets a similar boost: <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="adj_elo" data-where="key=gukesh" data-fmt="signed1">—</span> Elo per game for Gukesh and <span class="dash-skeleton" data-draw="cell" data-source="experience" data-field="adj_elo" data-where="key=sindarov" data-fmt="signed1">—</span> for Sindarov. Those cancel out, and the forecast doesn't move.</p>
+    <div class="fc-table-wrap">
+      <table class="fc-table" data-source="experience" data-row-key="key">
+        <thead><tr>
+          <th data-field="player">Player</th>
+          <th data-field="stakes">Events</th>
+          <th data-field="games" class="n" data-fmt="int">Games</th>
+          <th data-field="vs_rating_elo" class="n" data-fmt="signed0">Vs rating (Elo)</th>
+          <th data-field="difference_elo" class="n" data-fmt="signed0">Vs own ordinary events (Elo)</th>
+          <th data-field="adj_elo" class="n" data-fmt="signed1">Forecast adjustment (Elo)</th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+    <p class="fc-caption">Single events are small samples: 14 Candidates games are not enough to tell skill from luck.</p>
+  </section>
+
+  <section class="fc-section" id="situations">
+    <h2>Match situations</h2>
+    <p>Does what just happened in the match change the next game? The simulation follows each simulated match game by game, so it can apply effects that depend on the score so far. Three were measured across elite players.</p>
+    <p><b>After a loss or a win.</b> These come from elite round robins, where, as in a match, pairings don't depend on the score. In the game after a loss, players score <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="effect_elo" data-where="key=after_loss" data-fmt="signed0">—</span> Elo against their rating compared with after a draw (95% range <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="low_elo" data-where="key=after_loss" data-fmt="signed0">—</span> to <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="high_elo" data-where="key=after_loss" data-fmt="signed0">—</span>). After a win the figure is <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="effect_elo" data-where="key=after_win" data-fmt="signed0">—</span> Elo. Both change sign between games before and after July 2025, so the data confirms neither tilt nor momentum.</p>
+    <p>Gukesh's own games after a loss come out at <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="effect_elo" data-where="key=reaction_gukesh" data-fmt="signed0">—</span> Elo over <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="games" data-where="key=reaction_gukesh" data-fmt="int">—</span> losses. That is within luck: across <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="players_checked" data-where="key=reaction_gukesh" data-fmt="int">—</span> elite players with 8 or more losses, <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="real_share" data-where="key=reaction_gukesh" data-fmt="pct0">—</span> of the spread in how players react to a loss is real. Sindarov has too few losses against 2550+ players to measure.</p>
+    <p><b>Must win.</b> In the World Cup's two-game knockout matches, the player who loses the first classical game must win the second. Over <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="games" data-where="key=must_win" data-fmt="int">—</span> such games between 2500+ players, the must-win player won <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="observed" data-where="key=must_win" data-fmt="int">—</span>, against <span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="expected" data-where="key=must_win" data-fmt="num1">—</span> expected from ratings. The leader didn't draw more than expected. Almost all of that excess came from the 2023 World Cup (<span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="early_excess" data-where="key=must_win" data-fmt="signed1">—</span> wins), not 2025 (<span class="dash-skeleton" data-draw="cell" data-source="situations" data-field="late_excess" data-where="key=must_win" data-fmt="signed1">—</span>). In this match it would apply when the trailing player has to win every remaining game.</p>
+    <p><b>What goes into the forecast.</b> An effect enters the headline only if it is at least 2 standard errors from zero and points the same way in both halves of the data. None does, so the headline is unchanged. Taking all three at face value leaves Sindarov's chance at <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="sindarov_win" data-where="run=situations" data-fmt="pct">—</span>, but raises the chance of tiebreaks from <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="tiebreak" data-where="run=combined" data-fmt="pct">—</span> to <span class="dash-skeleton" data-draw="cell" data-source="forecast" data-field="tiebreak" data-where="run=situations" data-fmt="pct">—</span>. A rebound after a loss and the must-win push both help the trailing player catch up.</p>
+  </section>
+
+  <details class="fc-details" id="method">
+    <summary>How the forecast works</summary>
+    <div>
+      <p><b>One game.</b> A win/draw/loss model is fitted on every game between 2550+ players in the downloaded events, separately for classical, rapid and blitz. At equal 2740 ratings it gives White <span class="dash-skeleton" data-draw="cell" data-source="game_model" data-field="white_win_2740" data-where="time_control=Classical" data-fmt="pct">—</span> to win, a <span class="dash-skeleton" data-draw="cell" data-source="game_model" data-field="draw_2740" data-where="time_control=Classical" data-fmt="pct">—</span> draw and Black <span class="dash-skeleton" data-draw="cell" data-source="game_model" data-field="black_win_2740" data-where="time_control=Classical" data-fmt="pct">—</span> in a classical game.</p>
+      <div class="fc-table-wrap">
+        <table class="fc-table" data-source="game_model" data-row-key="time_control">
+          <thead><tr>
+            <th data-field="time_control">Time control</th>
+            <th data-field="games" class="n" data-fmt="int">Games fitted</th>
+            <th data-field="draw_rate_actual" class="n" data-fmt="pct">Actual draw rate</th>
+            <th data-field="white_win_2740" class="n" data-fmt="pct">White wins at 2740 v 2740</th>
+            <th data-field="draw_2740" class="n" data-fmt="pct">Draw</th>
+            <th data-field="black_win_2740" class="n" data-fmt="pct">Black wins</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+      <p><b>The match.</b> Games already played keep their results. The remaining classical games are simulated 200,000 times with colours alternating. Each simulated match is followed game by game, so effects can depend on the score so far. Rapid and blitz tiebreaks use each player's rapid and blitz ratings.</p>
+      <p><b>The features.</b> Each one becomes an Elo adjustment per game. How far a player's own numbers move away from the elite average is set by measuring, across all elite players in the data, how much of the spread between players is real rather than luck.</p>
+      <div class="fc-table-wrap">
+        <table class="fc-table" data-source="signal_check" data-row-key="key">
+          <thead><tr>
+            <th data-field="measure">Measure</th>
+            <th data-field="players" class="n" data-fmt="int">Players or combinations</th>
+            <th data-field="observed_var" class="n" data-fmt="sci">Spread seen</th>
+            <th data-field="noise_var" class="n" data-fmt="sci">Spread expected from luck</th>
+            <th data-field="real_share" class="n" data-fmt="pct0">Real share</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+      <p><b>The backtest.</b> A player's rating already reflects their habits, so a feature belongs in the forecast only if it predicts results that ratings don't. For each feature, habits are measured on elite games before July 2025, then checked against results after it. A slope of 1 means the feature is worth what the model says. A slope of 0 means ratings already cover it. The forecast keeps a share of each feature that blends the backtest slope with a prior of 1 ± 1, capped between 0 and 1. That rule was fixed before any backtest was run.</p>
+      <div class="fc-table-wrap">
+        <table class="fc-table" data-source="backtest" data-row-key="key">
+          <thead><tr>
+            <th data-field="feature">Feature</th>
+            <th data-field="games" class="n" data-fmt="int">Later games</th>
+            <th data-field="slope" class="n" data-fmt="num2">Slope</th>
+            <th data-field="low" class="n" data-fmt="num2">95% range from</th>
+            <th data-field="high" class="n" data-fmt="num2">to</th>
+            <th data-field="used_scale" class="n" data-fmt="pct0">Share kept</th>
+          </tr></thead>
+          <tbody data-draw="table"></tbody>
+        </table>
+      </div>
+      <p class="fc-muted">Only move quality is ruled out clearly. The other two backtests are too noisy to confirm or reject their features, because the differences between players are small.</p>
+      <p><b>Data.</b> Over-the-board games since 2023 with clock times, from Lichess tournament broadcasts; current FIDE ratings through Lichess; opening names from the open Lichess opening list. Move quality from Stockfish 19 at depth 16. Clock data is missing for some events, and online events are left out.</p>
+    </div>
+  </details>
+</div>
+
+<script>
+  // Shared helpers. Player colours: Sindarov = series 0, Gukesh = series 1.
+  window.fc = {
+    fmt(kind, v) {
+      if (v === null || v === undefined || v === '') return '—';
+      const n = +v;
+      switch (kind) {
+        case 'pct': return d3.format('.1%')(n);
+        case 'pct0': return d3.format('.0%')(n);
+        case 'int': return d3.format(',d')(Math.round(n));
+        case 'pts': return Number.isInteger(n) ? String(n) : d3.format('.1f')(n);
+        case 'signed1': return d3.format('+.1f')(n);
+        case 'signed3': return d3.format('+.3f')(n);
+        case 'num1': return d3.format('.1f')(n);
+        case 'num5': return d3.format('.5f')(n);
+        case 'num2': return d3.format('.2f')(n);
+        case 'signed2': return d3.format('+.2f')(n);
+        case 'signed0': return d3.format('+.0f')(n);
+        case 'sci': return d3.format('.2~e')(n);
+        // expected-score loss per move, shown as points per 100 moves
+        case 'per100': return d3.format('.2f')(n * 100);
+        case 'per100s': return d3.format('+.2f')(n * 100);
+        default: return String(v);
+      }
+    },
+    color(player) {
+      return player === 'Sindarov' ? dash.colors[0] : player === 'Gukesh' ? dash.colors[1] : 'var(--cds-chart-muted)';
+    },
+    // Returns the rows of each source, or null while waiting; shows a message on failure.
+    ready(el, ...ids) {
+      const ds = ids.map((id) => dash.data(id));
+      if (ds.some((d) => d.status === 'error')) {
+        el.classList.remove('dash-skeleton');
+        const p = document.createElement('p');
+        p.className = 'fc-fail';
+        p.textContent = 'This chart could not load its data.';
+        el.replaceChildren(p);
+        return null;
+      }
+      if (ds.some((d) => d.status !== 'ok')) {
+        if (!ds.some((d) => d.status === 'loading')) el.classList.remove('dash-skeleton');
+        return null;
+      }
+      el.classList.remove('dash-skeleton');
+      return ds.map((d) => (Array.isArray(d.data) ? d.data : []));
+    },
+    svg(el, h, label) {
+      el.replaceChildren();
+      const w = Math.max(260, el.clientWidth || 600);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h)
+        .attr('role', 'img').attr('aria-label', label);
+      const tip = document.createElement('div');
+      tip.className = 'fc-tip';
+      tip.hidden = true;
+      el.appendChild(tip);
+      const show = (ev, text) => {
+        tip.textContent = text;
+        tip.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12;
+        const y = ev.clientY - r.top + 14;
+        if (x + tip.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - tip.offsetWidth - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+      const hide = () => { tip.hidden = true; };
+      return { svg, w, show, hide };
+    },
+    textWidth(svg, text, cls) {
+      const t = svg.append('text').attr('class', cls).text(text);
+      const w = t.node().getComputedTextLength();
+      t.remove();
+      return w;
+    },
+  };
+
+  document.querySelectorAll('.fc-sw[data-series]').forEach((s) => {
+    s.style.background = dash.colors[+s.dataset.series];
+  });
+
+  dash.calc('match_score', {
+    title: 'Score so far',
+    description: 'Points each player has from the title-match games played so far.',
+    inputs: ['match_games'],
+    fn: (games) => {
+      let gukesh = 0, sindarov = 0, played = 0;
+      for (const g of games) {
+        if (g.result === '1/2-1/2') { gukesh += 0.5; sindarov += 0.5; played += 1; }
+        else if (g.result === '1-0' || g.result === '0-1') {
+          const winner = g.result === '1-0' ? g.white : g.black;
+          if (winner === 'Gukesh') gukesh += 1; else sindarov += 1;
+          played += 1;
+        }
+      }
+      return [{ games: played, gukesh, sindarov }];
+    },
+  });
+</script>
+
+<script>
+  // Single marked numbers: <x data-draw="cell" data-source data-field data-where|data-row data-fmt>
+  dash.draw('cell', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') {
+      if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = '—';
+      return;
+    }
+    const rows = Array.isArray(d.data) ? d.data : [];
+    let row;
+    if (el.dataset.row !== undefined) row = rows[+el.dataset.row];
+    else {
+      // data-where="key=value" or several joined with &
+      const conds = el.dataset.where.split('&').map((c) => c.split('=').map(decodeURIComponent));
+      row = rows.find((r) => conds.every(([k, v]) => String(r[k]) === v));
+    }
+    el.classList.remove('dash-skeleton');
+    el.textContent = row ? fc.fmt(el.dataset.fmt, row[el.dataset.field]) : '—';
+  });
+
+  // Shows the takeaway sentence for whoever the combined model favours.
+  dash.draw('fav', (el) => {
+    const d = dash.data('forecast');
+    if (d.status !== 'ok') return;
+    const r = d.data.find((x) => x.run === 'combined');
+    if (!r) return;
+    const fav = r.sindarov_win >= r.gukesh_win ? 'sindarov' : 'gukesh';
+    el.parentElement.querySelectorAll('[data-fav]').forEach((s) => { s.hidden = s.dataset.fav !== fav; });
+  });
+
+  // Tables: columns come from the <th data-field> cells, rows from the table's data-source.
+  dash.draw('table', (tbody) => {
+    const table = tbody.closest('table');
+    const d = dash.data(table.dataset.source);
+    const cols = [...table.querySelectorAll('thead th')].map((th) => ({
+      field: th.dataset.field, fmt: th.dataset.fmt, num: th.classList.contains('n'), cls: th.dataset.cls,
+    }));
+    if (d.status !== 'ok') {
+      if (d.status === 'error') {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = cols.length;
+        td.className = 'fc-fail';
+        td.textContent = 'This table could not load its data.';
+        tr.appendChild(td);
+        tbody.replaceChildren(tr);
+      }
+      return;
+    }
+    const keys = (table.dataset.rowKey || '').split(',').filter(Boolean);
+    tbody.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      if (keys.length) tr.dataset.key = keys.map((k) => encodeURIComponent(String(r[k]))).join(',');
+      for (const c of cols) {
+        const td = document.createElement('td');
+        if (c.num) td.classList.add('n');
+        if (c.cls) td.classList.add(c.cls);
+        td.textContent = fc.fmt(c.fmt, r[c.field]);
+        tr.appendChild(td);
+      }
+      return tr;
+    }));
+  });
+</script>
+
+<script>
+  // Match win chance under each model: one 100% bar per model.
+  dash.draw('models', (el) => {
+    const got = fc.ready(el, 'forecast');
+    if (!got) return;
+    const rows = got[0];
+    const rowH = 66;
+    const { svg, w, show, hide } = fc.svg(el, rows.length * rowH, 'Chance that each player wins the match under each model');
+    const x = d3.scaleLinear([0, 1], [0, w]);
+    const pct = d3.format('.1%');
+    rows.forEach((r, i) => {
+      const y = i * rowH;
+      svg.append('text').attr('class', r.run === 'combined' ? 'fc-lab-strong' : 'fc-lab').attr('x', 0).attr('y', y + 13).text(r.model);
+      const segs = [
+        { who: 'Sindarov', v: r.sindarov_win, x0: 0 },
+        { who: 'Gukesh', v: r.gukesh_win, x0: r.sindarov_win },
+      ];
+      for (const s of segs) {
+        svg.append('rect').attr('x', x(s.x0)).attr('y', y + 20).attr('width', Math.max(0, x(s.v) - 2)).attr('height', 22)
+          .attr('rx', 2).style('fill', fc.color(s.who))
+          .on('pointermove', (ev) => show(ev, `${r.model}: ${s.who} wins ${pct(s.v)}`)).on('pointerleave', hide);
+      }
+      svg.append('text').attr('class', 'fc-val').attr('x', 0).attr('y', y + 58).text(`Sindarov ${pct(r.sindarov_win)}`);
+      svg.append('text').attr('class', 'fc-val').attr('x', w).attr('y', y + 58).attr('text-anchor', 'end').text(`Gukesh ${pct(r.gukesh_win)}`);
+    });
+  });
+
+  // Distribution of the final classical score.
+  dash.draw('scores', (el) => {
+    const got = fc.ready(el, 'score_dist');
+    if (!got) return;
+    const rows = got[0].filter((r) => r.run === 'combined').sort((a, b) => a.gukesh_points - b.gukesh_points);
+    if (!rows.length) { el.textContent = '—'; return; }
+    const h = 240;
+    const { svg, w, show, hide } = fc.svg(el, h, 'Probability of each final classical score, Gukesh points first');
+    const m = { t: 18, r: 2, b: 28, l: 38 };
+    const x = d3.scaleBand(rows.map((r) => r.score), [m.l, w - m.r]).padding(0.18);
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.probability) * 1.12], [h - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'fc-gridlines').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.0%')).tickSize(0).tickPadding(6));
+    const every = x.bandwidth() < 30 ? 2 : 1;
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(0,${h - m.b})`)
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((d, i) => (i % every === 0 ? d : '')));
+    const outcome = (r) => (r.gukesh_points > 7 ? 'Gukesh' : r.gukesh_points < 7 ? 'Sindarov' : 'tie');
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.score)).attr('width', x.bandwidth())
+      .attr('y', (r) => y(r.probability)).attr('height', (r) => y(0) - y(r.probability)).attr('rx', 2)
+      .style('fill', (r) => fc.color(outcome(r)))
+      .on('pointermove', (ev, r) => show(ev, `Gukesh ${r.gukesh_points} – ${r.sindarov_points} Sindarov: ${d3.format('.1%')(r.probability)}`))
+      .on('pointerleave', hide);
+    if (x.bandwidth() >= 22) {
+      svg.append('g').selectAll('text').data(rows.filter((r) => r.probability >= 0.02)).join('text')
+        .attr('class', 'fc-val').attr('text-anchor', 'middle')
+        .attr('x', (r) => x(r.score) + x.bandwidth() / 2).attr('y', (r) => y(r.probability) - 5)
+        .text((r) => d3.format('.0%')(r.probability));
+    }
+  });
+
+  // Share of games with under 10 minutes: each player vs their opponents in the same games.
+  dash.draw('tt', (el) => {
+    const got = fc.ready(el, 'time_pressure');
+    if (!got) return;
+    const elite = got[0].find((r) => r.key === 'elite');
+    const players = got[0].filter((r) => r.key !== 'elite');
+    const groupH = 78, top = 20;
+    const { svg, w, show, hide } = fc.svg(el, top + players.length * groupH, 'Share of classical games each player and their opponents spent under 10 minutes');
+    const labelRoom = fc.textWidth(svg, '100% opponents', 'fc-val') + 8;
+    const x = d3.scaleLinear([0, 1], [0, w - labelRoom]);
+    const pct = d3.format('.0%');
+    players.forEach((p, i) => {
+      const y = top + i * groupH;
+      svg.append('text').attr('class', 'fc-lab-strong').attr('x', 0).attr('y', y + 12).text(p.player);
+      const bars = [
+        { label: p.player, v: p.tt_rate, c: fc.color(p.player), dy: 20, tipText: `${p.player}: ${pct(p.tt_rate)} of ${p.games} games` },
+        { label: 'opponents', v: p.opp_tt_rate, c: 'var(--cds-chart-muted)', dy: 42, tipText: `Their opponents, same games: ${pct(p.opp_tt_rate)}` },
+      ];
+      for (const b of bars) {
+        svg.append('rect').attr('x', 0).attr('y', y + b.dy).attr('width', x(b.v)).attr('height', 18).attr('rx', 2)
+          .style('fill', b.c).on('pointermove', (ev) => show(ev, b.tipText)).on('pointerleave', hide);
+        svg.append('text').attr('class', 'fc-val').attr('x', x(b.v) + 6).attr('y', y + b.dy + 13)
+          .text(`${pct(b.v)} ${b.label === p.player ? '' : 'opponents'}`.trim());
+      }
+    });
+    if (elite) {
+      const ex = x(elite.tt_rate);
+      svg.append('line').attr('class', 'fc-ref').attr('x1', ex).attr('x2', ex).attr('y1', 14).attr('y2', top + players.length * groupH - 14);
+      svg.append('text').attr('class', 'fc-val').attr('x', ex).attr('y', 9).attr('text-anchor', 'middle')
+        .text(`Elite average ${pct(elite.tt_rate)}`);
+    }
+  });
+
+  // Median clock at moves 20, 30 and 40.
+  dash.draw('clock', (el) => {
+    const got = fc.ready(el, 'time_pressure');
+    if (!got) return;
+    const rows = got[0];
+    const moves = [['Move 20', 'clock_move20_min'], ['Move 30', 'clock_move30_min'], ['Move 40', 'clock_move40_min']];
+    const h = 210;
+    const { svg, w, show, hide } = fc.svg(el, h, 'Median minutes left on the clock at moves 20, 30 and 40');
+    const name = (r) => (r.key === 'elite' ? 'Elite average' : r.player);
+    const endLabel = (r) => `${name(r)} ${d3.format('.0f')(r.clock_move40_min)}`;
+    const right = d3.max(rows, (r) => fc.textWidth(svg, endLabel(r), 'fc-lab')) + 12;
+    const m = { t: 10, r: right, b: 26, l: 30 };
+    const x = d3.scalePoint(moves.map((d) => d[0]), [m.l + 8, w - m.r]);
+    const ymax = d3.max(rows, (r) => d3.max(moves, (mv) => r[mv[1]]));
+    const y = d3.scaleLinear([0, ymax], [h - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'fc-gridlines').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(6));
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(0,${h - m.b})`)
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+    const line = d3.line().x((d) => x(d[0])).y((d) => y(d[1]));
+    const ends = [];
+    for (const r of rows) {
+      const pts = moves.map((mv) => [mv[0], r[mv[1]]]).filter((p) => p[1] !== null && p[1] !== undefined);
+      const c = fc.color(r.player);
+      svg.append('path').attr('d', line(pts)).style('fill', 'none').style('stroke', c).style('stroke-width', 2)
+        .style('stroke-dasharray', r.key === 'elite' ? '4 3' : null);
+      svg.append('g').selectAll('circle').data(pts).join('circle')
+        .attr('cx', (p) => x(p[0])).attr('cy', (p) => y(p[1])).attr('r', 4).style('fill', c)
+        .on('pointermove', (ev, p) => show(ev, `${name(r)}, ${p[0].toLowerCase()}: ${d3.format('.1f')(p[1])} min`))
+        .on('pointerleave', hide);
+      ends.push({ text: endLabel(r), y: y(r.clock_move40_min) });
+    }
+    // keep end labels apart
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+    for (const e of ends) {
+      svg.append('text').attr('class', 'fc-lab').attr('x', w - m.r + 10).attr('y', e.y + 4).text(e.text);
+    }
+  });
+
+  // Share of moves that are mistakes, by clock left before the move (Stockfish).
+  dash.draw('quality', (el) => {
+    const got = fc.ready(el, 'move_quality');
+    if (!got) return;
+    const rows = got[0];
+    const buckets = [...new Set(rows.slice().sort((a, b) => a.clock_order - b.clock_order).map((r) => r.clock))];
+    const groups = d3.groups(rows, (r) => r.key);
+    if (!buckets.length) { el.textContent = '—'; return; }
+    const h = 230;
+    const { svg, w, show, hide } = fc.svg(el, h, 'Share of moves that are mistakes, by time left on the clock');
+    const name = (k, r) => (k === 'elite' ? 'Elite average' : r.player);
+    const last = buckets[buckets.length - 1];
+    const endLabel = (k, rs) => {
+      const r = rs.find((x) => x.clock === last) || rs[rs.length - 1];
+      return `${name(k, r)} ${d3.format('.1%')(r.mistake_rate)}`;
+    };
+    const right = d3.max(groups, ([k, rs]) => fc.textWidth(svg, endLabel(k, rs), 'fc-lab')) + 12;
+    const m = { t: 10, r: right, b: 26, l: 40 };
+    const x = d3.scalePoint(buckets, [m.l + 10, w - m.r]);
+    const y = d3.scaleLinear([0, d3.max(rows, (r) => r.mistake_rate) * 1.1], [h - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'fc-gridlines').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.0%')).tickSize(0).tickPadding(6));
+    svg.append('g').attr('class', 'fc-axis').attr('transform', `translate(0,${h - m.b})`)
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((d) => (x.step() < 90 ? d.replace(' min', '').replace('More than', '>').replace('Under', '<') : d)));
+    const line = d3.line().x((r) => x(r.clock)).y((r) => y(r.mistake_rate));
+    const ends = [];
+    for (const [k, rs0] of groups) {
+      const rs = rs0.slice().sort((a, b) => a.clock_order - b.clock_order);
+      const c = k === 'elite' ? 'var(--cds-chart-muted)' : fc.color(rs[0].player);
+      svg.append('path').attr('d', line(rs)).style('fill', 'none').style('stroke', c).style('stroke-width', 2)
+        .style('stroke-dasharray', k === 'elite' ? '4 3' : null);
+      svg.append('g').selectAll('circle').data(rs).join('circle')
+        .attr('cx', (r) => x(r.clock)).attr('cy', (r) => y(r.mistake_rate)).attr('r', 4).style('fill', c)
+        .on('pointermove', (ev, r) => show(ev, `${name(k, r)}, ${r.clock.toLowerCase()} left: ${d3.format('.1%')(r.mistake_rate)} mistakes, ACPL ${r.acpl === null ? '—' : d3.format('.1f')(r.acpl)} (${d3.format(',d')(r.moves)} moves)`))
+        .on('pointerleave', hide);
+      const lr = rs.find((r) => r.clock === last) || rs[rs.length - 1];
+      ends.push({ text: endLabel(k, rs), y: y(lr.mistake_rate) });
+    }
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+    for (const e of ends) svg.append('text').attr('class', 'fc-lab').attr('x', w - m.r + 10).attr('y', e.y + 4).text(e.text);
+  });
+
+  // Likely opening families for one colour pairing.
+  dash.draw('families', (el) => {
+    const got = fc.ready(el, 'opening_families');
+    if (!got) return;
+    const pairing = el.dataset.pairing;
+    const rows = got[0].filter((r) => r.pairing === pairing).sort((a, b) => b.probability - a.probability).slice(0, 7);
+    if (!rows.length) { el.textContent = '—'; return; }
+    const rowH = 38;
+    const { svg, w, show, hide } = fc.svg(el, rows.length * rowH, `Most likely opening families when ${pairing.replace(' White', '')} has White`);
+    const room = fc.textWidth(svg, '00.0%', 'fc-val') + 10;
+    const x = d3.scaleLinear([0, d3.max(rows, (r) => r.probability)], [0, w - room]);
+    const c = fc.color(rows[0].white);
+    const pct = d3.format('.1%');
+    const edge = d3.format('+.3f');
+    rows.forEach((r, i) => {
+      const y = i * rowH;
+      svg.append('text').attr('class', 'fc-lab').attr('x', 0).attr('y', y + 12).text(r.family);
+      svg.append('rect').attr('x', 0).attr('y', y + 18).attr('width', Math.max(2, x(r.probability))).attr('height', 14).attr('rx', 2)
+        .style('fill', c)
+        .on('pointermove', (ev) => show(ev, `${r.family} ${pct(r.probability)} · edge ${r.white} ${edge(r.white_edge)} (${r.white_games} games), ${r.black} ${edge(r.black_edge)} (${r.black_games} games)`))
+        .on('pointerleave', hide);
+      svg.append('text').attr('class', 'fc-val').attr('x', Math.max(2, x(r.probability)) + 6).attr('y', y + 29).text(pct(r.probability));
+    });
+  });
+</script>

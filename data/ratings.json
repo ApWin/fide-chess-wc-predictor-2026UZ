@@ -1,0 +1,16 @@
+{
+  "sindarov": {
+    "fide_id": "14205483",
+    "name": "Sindarov, Javokhir",
+    "standard": 2782,
+    "rapid": 2755,
+    "blitz": 2725
+  },
+  "gukesh": {
+    "fide_id": "46616543",
+    "name": "Gukesh D",
+    "standard": 2710,
+    "rapid": 2686,
+    "blitz": 2659
+  }
+}

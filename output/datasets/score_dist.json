@@ -1,0 +1,212 @@
+{
+  "rows": [
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 3.0,
+      "sindarov_points": 11.0,
+      "score": "3\u201311",
+      "probability": 0.0008
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 3.5,
+      "sindarov_points": 10.5,
+      "score": "3.5\u201310.5",
+      "probability": 0.0055
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 4.0,
+      "sindarov_points": 10.0,
+      "score": "4\u201310",
+      "probability": 0.0222
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 4.5,
+      "sindarov_points": 9.5,
+      "score": "4.5\u20139.5",
+      "probability": 0.0658
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 5.0,
+      "sindarov_points": 9.0,
+      "score": "5\u20139",
+      "probability": 0.1365
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 5.5,
+      "sindarov_points": 8.5,
+      "score": "5.5\u20138.5",
+      "probability": 0.2039
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 6.0,
+      "sindarov_points": 8.0,
+      "score": "6\u20138",
+      "probability": 0.2231
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 6.5,
+      "sindarov_points": 7.5,
+      "score": "6.5\u20137.5",
+      "probability": 0.1775
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 7.0,
+      "sindarov_points": 7.0,
+      "score": "7\u20137",
+      "probability": 0.1033
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 7.5,
+      "sindarov_points": 6.5,
+      "score": "7.5\u20136.5",
+      "probability": 0.0439
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 8.0,
+      "sindarov_points": 6.0,
+      "score": "8\u20136",
+      "probability": 0.0137
+    },
+    {
+      "run": "baseline",
+      "model": "Ratings only",
+      "gukesh_points": 8.5,
+      "sindarov_points": 5.5,
+      "score": "8.5\u20135.5",
+      "probability": 0.0032
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 3.0,
+      "sindarov_points": 11.0,
+      "score": "3\u201311",
+      "probability": 0.001
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 3.5,
+      "sindarov_points": 10.5,
+      "score": "3.5\u201310.5",
+      "probability": 0.0068
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 4.0,
+      "sindarov_points": 10.0,
+      "score": "4\u201310",
+      "probability": 0.0261
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 4.5,
+      "sindarov_points": 9.5,
+      "score": "4.5\u20139.5",
+      "probability": 0.0742
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 5.0,
+      "sindarov_points": 9.0,
+      "score": "5\u20139",
+      "probability": 0.1484
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 5.5,
+      "sindarov_points": 8.5,
+      "score": "5.5\u20138.5",
+      "probability": 0.2106
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 6.0,
+      "sindarov_points": 8.0,
+      "score": "6\u20138",
+      "probability": 0.2204
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 6.5,
+      "sindarov_points": 7.5,
+      "score": "6.5\u20137.5",
+      "probability": 0.1681
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 7.0,
+      "sindarov_points": 7.0,
+      "score": "7\u20137",
+      "probability": 0.0933
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 7.5,
+      "sindarov_points": 6.5,
+      "score": "7.5\u20136.5",
+      "probability": 0.0371
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 8.0,
+      "sindarov_points": 6.0,
+      "score": "8\u20136",
+      "probability": 0.0111
+    },
+    {
+      "run": "combined",
+      "model": "Ratings + all three features",
+      "gukesh_points": 8.5,
+      "sindarov_points": 5.5,
+      "score": "8.5\u20135.5",
+      "probability": 0.0023
+    }
+  ],
+  "meta": [
+    {
+      "label": "Built",
+      "value": "2026-11-29 18:18 UTC"
+    },
+    {
+      "label": "Input",
+      "value": "Final classical score after 14 games, from the simulation"
+    },
+    {
+      "label": "simulate.py",
+      "value": "\"\"\"Monte Carlo simulation of the 2026 title match: 14 classical games, then tiebreaks.\n\nTiebreak format assumed (same as 2024 regulations): 2 rapid games, then 2 blitz games,\nthen sudden-death blitz until someone wins.\n\nPer-game probabilities come from game_model.probs(). Feature modules can pass Elo\nadjustments per player and colour, e.g. {\"gukesh\": {\"white\": +12, \"black\": -5}}.\n\"\"\"\nimport io\nimport sys\n\nimport chess.pgn\nimport numpy as np\nimport requests\n\nfrom common import DATA, PLAYERS, load_json, player_key, save_json\nfrom game_model import probs\n\nN_GAMES = 14\nMATCH_TAG = \"World Chess Championship 2026\"\nFALLBACK_RATINGS = {  # FIDE list, September 2026 (used only if the live lookup fails)\n    \"sindarov\": {\"standard\": 2778, \"rapid\": None, \"blitz\": None},\n    \"gukesh\": {\"standard\": 2703, \"rapid\": None, \"blitz\": None},\n}\n\n\ndef load_games():\n    text = (DATA / \"games.pgn\").read_text()\n    stream, games = io.StringIO(text), []\n    while (g := chess.pgn.read_game(stream)) is not None:\n        games.append(g)\n    return games\n\n\ndef fide_ids(games):\n    ids = {}\n    for g in games:\n        for side in (\"White\", \"Black\"):\n            k = player_key(g.headers.get(side))\n            fid = g.headers.get(f\"{side}FideId\")\n            if k and fid and fid.isdigit():\n                ids.setdefault(k, {}).setdefault(fid, 0)\n                ids[k][fid] += 1\n    return {k: max(v, key=v.get) for k, v in ids.items()}\n\n\ndef get_ratings(games, refresh=False):\n    cache = DATA / \"ratings.json\"\n    if cache.exists() and not refresh:\n        return load_json(cache)\n    out = {}\n    for k, fid in fide_ids(games).items():\n        try:\n            d = requests.get(f\"https://lichess.org/api/fide/player/{fid}\", timeout=30).json()\n            out[k] = {\"fide_id\": fid, \"name\": d.get(\"name\"), \"standard\": d.get(\"standard\"),\n                      \"rapid\": d.get(\"rapid\"), \"blitz\": d.get(\"blitz\")}\n        except Exception as e:  # noqa: BLE001\n            print(f\"rating lookup failed for {k}: {e}\", file=sys.stderr)\n    for k, v in FALLBACK_RATINGS.items():\n        out.setdefault(k, v)\n        for tc in (\"standard\", \"rapid\", \"blitz\"):\n            out[k][tc] = out[k].get(tc) or out[k][\"standard\"]\n    save_json(cache, out)\n    return out\n\n\ndef match_state(games):\n    \"\"\"Played match games, in order: list of (white_key, black_key, result string).\"\"\"\n    played = []\n    for g in games:\n        h = g.headers\n        if MATCH_TAG not in h.get(\"BroadcastTour\", \"\") or h.get(\"TimeClass\") != \"classical\":\n            continue\n        w, b = player_key(h.get(\"White\")), player_key(h.get(\"Black\"))\n        rnd = h.get(\"Round\", \"0\").split(\".\")[0]\n        played.append((int(rnd) if rnd.isdigit() else 0, w, b, h.get(\"Result\", \"*\")))\n    played.sort()\n    return [(w, b, r) for _, w, b, r in played]\n\n\ndef colour_schedule(played):\n    \"\"\"Who has White in each of the 14 games: strict alternation, anchored on game 1.\"\"\"\n    if played:\n        first_white = played[0][0]\n    else:\n        first_white = \"gukesh\"\n    other = [k for k in PLAYERS if k != first_white][0]\n    return [first_white if i % 2 == 0 else other for i in range(N_GAMES)]\n\n\ndef _play(rng, n, params, w_elo, b_elo):\n    pw, pd, _ = probs([params[x] for x in (\"beta\", \"white_adv\", \"a0\", \"a1\")], w_elo, b_elo)\n    u = rng.random(n)\n    return np.where(u < pw, 1.0, np.where(u < pw + pd, 0.5, 0.0))  # white's score\n\n\ndef _play_state(rng, params, w_elo, b_elo, lead_white=None, ratio=None):\n    \"\"\"One game for every simulated match at once, with per-match ratings. Where lead_white is +1 (White\n    leads) or -1 (Black leads) and the trailing player must win every remaining game, the outcome odds are\n    multiplied by `ratio` (leader / draw / trailer, measured on knockout second games) and renormalised.\"\"\"\n    pw, pd, pb = probs([params[x] for x in (\"beta\", \"white_adv\", \"a0\", \"a1\")], w_elo, b_elo)\n    pw, pd, pb = (np.broadcast_to(x, np.shape(w_elo)).astype(float).copy() for x in (pw, pd, pb))\n    if ratio is not None and lead_white is not None:\n        for sign, (lw, lb) in ((1, (\"leader\", \"trailer\")), (-1, (\"trailer\", \"leader\"))):\n            m = lead_white == sign\n            if m.any():\n                pw[m] *= ratio[lw]\n                pd[m] *= ratio[\"draw\"]\n                pb[m] *= ratio[lb]\n                tot = pw[m] + pd[m] + pb[m]\n                pw[m] /= tot\n                pd[m] /= tot\n    u = rng.random(np.shape(w_elo))\n    return np.where(u < pw, 1.0, np.where(u < pw + pd, 0.5, 0.0))\n\n\ndef simulate(adj=None, n=200_000, seed=7, verbose=True, situ=None):\n    \"\"\"situ (optional): match-situation effects from situations.py:\n    {\"after_loss_elo\": x, \"after_win_elo\": y, \"must_win_ratio\": {\"leader\", \"draw\", \"trailer\"} or None}.\n    after_* shift a player's rating in the game after they lost / won a game of this match.\"\"\"\n    adj = adj or {}\n    situ = situ or {}\n    rng = np.random.default_rng(seed)\n    params = load_json(DATA / \"model_params.json\")\n    games = load_games()\n    ratings = get_ratings(games)\n    played = match_state(games)\n    sched = colour_schedule(played)\n    keys = list(PLAYERS)\n    a, b = keys  # score tracked for player a\n\n    def elo(k, colour, tc=\"standard\"):\n        return ratings[k][tc] + adj.get(k, {}).get(colour, 0.0)\n\n    score_a = np.zeros(n)\n    last_a = np.full(n, np.nan)   # player a's result in the previous game of the match\n    done = 0\n    for w, bl, res in played:\n        if res in (\"1-0\", \"0-1\", \"1/2-1/2\"):\n            s_white = {\"1-0\": 1.0, \"1/2-1/2\": 0.5, \"0-1\": 0.0}[res]\n            s_a = s_white if w == a else 1 - s_white\n            score_a += s_a\n            last_a[:] = s_a\n            done += 1\n    loss_elo, win_elo = situ.get(\"after_loss_elo\", 0.0), situ.get(\"after_win_elo\", 0.0)\n    ratio = situ.get(\"must_win_ratio\")\n\n    def mood(k):\n        last = last_a if k == a else 1 - last_a\n        return np.where(last == 0, loss_elo, 0.0) + np.where(last == 1, win_elo, 0.0)\n\n    for i in range(done, N_GAMES):\n        w = sched[i]\n        bl = b if w == a else a\n        lead_a = 2 * score_a - i                  # a's points minus b's points so far\n        left = N_GAMES - i\n        must = (np.abs(lead_a) == left) & (lead_a != 0)   # trailing player has to win every remaining game\n        lead_white = np.where(must, np.sign(lead_a) * (1 if w == a else -1), 0)\n        sw = _play_state(rng, params[\"classical\"], elo(w, \"white\") + mood(w), elo(bl, \"black\") + mood(bl),\n                         lead_white, ratio)\n        s_a = sw if w == a else 1 - sw\n        score_a += s_a\n        last_a = s_a\n\n    winner_a = score_a > 7\n    tie = score_a == 7\n    via_tb = np.zeros(n, bool)\n    if tie.any():\n        idx = np.where(tie)[0]\n        tb = np.zeros(len(idx))\n        for tc, games_n in ((\"rapid\", 2), (\"blitz\", 2)):\n            p = params.get(tc, params[\"classical\"])\n            still = tb == 0\n            for j in range(games_n):\n                w = a if j % 2 == 0 else b\n                bl = b if w == a else a\n                sw = _play(rng, still.sum(), p, ratings[w][tc], ratings[bl][tc])\n                tb[still] += (sw if w == a else 1 - sw) - 0.5\n        # sudden death blitz\n        p = params.get(\"blitz\", params[\"classical\"])\n        for j in range(30):\n            still = tb == 0\n            if not still.any():\n                break\n            w = a if j % 2 == 0 else b\n            bl = b if w == a else a\n            sw = _play(rng, still.sum(), p, ratings[w][\"blitz\"], ratings[bl][\"blitz\"])\n            tb[still] += (sw if w == a else 1 - sw) - 0.5\n        tb[tb == 0] = rng.choice([-1, 1], (tb == 0).sum())\n        winner_a[idx] = tb > 0\n        via_tb[idx] = True\n\n    result = {\n        \"played\": played,\n        \"ratings\": ratings,\n        \"p_win\": {a: float(winner_a.mean()), b: float(1 - winner_a.mean())},\n        \"p_tiebreak\": float(via_tb.mean()),\n        \"p_win_in_classical\": {a: float((score_a > 7).mean()), b: float((score_a < 7).mean())},\n        \"score_dist\": {f\"{s:.1f}\": float((score_a == s).mean()) for s in np.arange(0, 14.5, 0.5)\n                       if (score_a == s).mean() > 0.0005},\n        \"schedule\": sched,\n        \"adjustments\": adj,\n    }\n    if verbose:\n        print(f\"Ratings: \" + \", \".join(f\"{PLAYERS[k]} {ratings[k]['standard']} \"\n                                       f\"(rapid {ratings[k]['rapid']}, blitz {ratings[k]['blitz']})\" for k in keys))\n        print(f\"Match games played: {done}  \" + \"  \".join(f\"G{i + 1}: {PLAYERS[w]}-{PLAYERS[bl]} {r}\"\n                                                         for i, (w, bl, r) in enumerate(played)))\n        for k in keys:\n            print(f\"  {PLAYERS[k]:9s} wins match: {result['p_win'][k]:.1%}\"\n                  f\"   (in classical games: {result['p_win_in_classical'][k]:.1%})\")\n        print(f\"  Goes to tiebreaks: {result['p_tiebreak']:.1%}\")\n    return result\n\n\nif __name__ == \"__main__\":\n    r = simulate()\n    save_json(DATA / \"../output/baseline.json\", r)\n",
+      "type": "code",
+      "lang": "python"
+    }
+  ]
+}
