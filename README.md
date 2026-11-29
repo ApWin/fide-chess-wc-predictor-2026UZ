@@ -81,3 +81,4 @@ Stockfish 19 macOS build from github.com/official-stockfish/Stockfish/releases.
 - Current FIDE ratings: Lichess FIDE player API
 - Opening names: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings)
 # fide-chess-wc-predictor-2026UZ
+# fide-chess-wc-predictor-2026UZ
