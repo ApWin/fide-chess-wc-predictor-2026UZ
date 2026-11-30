@@ -2,45 +2,45 @@
   "rows": [
     {
       "pairing": "Gukesh White",
+      "opening": "Sicilian Defense: Hyperaccelerated Dragon",
+      "eco": "B27",
+      "moves": "1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5 7. Bd2 Bg7 8. Nc3 Nb6",
+      "probability": 0.0498
+    },
+    {
+      "pairing": "Gukesh White",
       "opening": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
       "eco": "C55",
-      "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 h6 5. a3",
-      "probability": 0.0464
+      "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 h6 5. c3",
+      "probability": 0.0425
     },
     {
       "pairing": "Gukesh White",
       "opening": "Queen's Pawn Game: London System",
       "eco": "D02",
       "moves": "1. d4 d5 2. Nf3 Nf6 3. Bf4 c5 4. e3 e6 5. Nbd2 Nc6 6. c3 Be7 7. Ne5 Qb6 8. Rb1 Nxe5",
-      "probability": 0.0362
+      "probability": 0.0344
     },
     {
       "pairing": "Gukesh White",
       "opening": "Sicilian Defense: French Variation",
       "eco": "B40",
       "moves": "1. e4 c5 2. Nf3 e6 3. Nc3",
-      "probability": 0.0339
+      "probability": 0.0336
     },
     {
       "pairing": "Gukesh White",
       "opening": "Petrov's Defense: Modern Attack",
       "eco": "C43",
       "moves": "1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 d5 5. Be2 Nc6 6. O-O a6 7. Nc3 Be6 8. Be3 Be7",
-      "probability": 0.0316
+      "probability": 0.0289
     },
     {
       "pairing": "Gukesh White",
       "opening": "Queen's Gambit Declined: Charousek Variation",
       "eco": "D31",
       "moves": "1. d4 d5 2. c4 e6 3. Nc3 Be7 4. cxd5",
-      "probability": 0.0275
-    },
-    {
-      "pairing": "Gukesh White",
-      "opening": "Italian Game: Giuoco Pianissimo, Normal",
-      "eco": "C50",
-      "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5 5. Bg5 h6",
-      "probability": 0.0251
+      "probability": 0.0261
     },
     {
       "pairing": "Sindarov White",
@@ -88,7 +88,7 @@
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",

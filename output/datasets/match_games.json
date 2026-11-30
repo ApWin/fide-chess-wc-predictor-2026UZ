@@ -39,12 +39,20 @@
       "result": "1-0",
       "opening": "King's Indian Attack",
       "moves": "1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4"
+    },
+    {
+      "game": 6,
+      "white": "Gukesh",
+      "black": "Sindarov",
+      "result": "0-1",
+      "opening": "Sicilian Defense: Hyperaccelerated Dragon",
+      "moves": "1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5 7. Bd2 Bg7 8. Nc3 Nb6"
     }
   ],
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",

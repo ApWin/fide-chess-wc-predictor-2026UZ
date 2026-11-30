@@ -5,20 +5,20 @@
       "player": "Sindarov",
       "clock": "More than 30 min",
       "clock_order": 0,
-      "loss_per_move": 0.00904,
-      "acpl": 7.9,
-      "mistake_rate": 0.0656,
-      "moves": 2422
+      "loss_per_move": 0.0091,
+      "acpl": 8.0,
+      "mistake_rate": 0.0659,
+      "moves": 2429
     },
     {
       "key": "sindarov",
       "player": "Sindarov",
       "clock": "10 to 30 min",
       "clock_order": 1,
-      "loss_per_move": 0.01008,
+      "loss_per_move": 0.01006,
       "acpl": 10.5,
-      "mistake_rate": 0.0669,
-      "moves": 1315
+      "mistake_rate": 0.0668,
+      "moves": 1318
     },
     {
       "key": "sindarov",
@@ -45,20 +45,20 @@
       "player": "Gukesh",
       "clock": "More than 30 min",
       "clock_order": 0,
-      "loss_per_move": 0.01441,
-      "acpl": 11.1,
-      "mistake_rate": 0.1015,
-      "moves": 2600
+      "loss_per_move": 0.0144,
+      "acpl": 11.0,
+      "mistake_rate": 0.1014,
+      "moves": 2604
     },
     {
       "key": "gukesh",
       "player": "Gukesh",
       "clock": "10 to 30 min",
       "clock_order": 1,
-      "loss_per_move": 0.01498,
-      "acpl": 14.3,
-      "mistake_rate": 0.1128,
-      "moves": 2482
+      "loss_per_move": 0.01518,
+      "acpl": 14.6,
+      "mistake_rate": 0.1134,
+      "moves": 2486
     },
     {
       "key": "gukesh",
@@ -67,8 +67,8 @@
       "clock_order": 2,
       "loss_per_move": 0.01357,
       "acpl": 14.1,
-      "mistake_rate": 0.0878,
-      "moves": 957
+      "mistake_rate": 0.0876,
+      "moves": 959
     },
     {
       "key": "gukesh",
@@ -88,17 +88,17 @@
       "loss_per_move": 0.01269,
       "acpl": 10.1,
       "mistake_rate": 0.0887,
-      "moves": 56021
+      "moves": 56032
     },
     {
       "key": "elite",
       "player": "Elite average",
       "clock": "10 to 30 min",
       "clock_order": 1,
-      "loss_per_move": 0.01391,
+      "loss_per_move": 0.01392,
       "acpl": 12.5,
       "mistake_rate": 0.0963,
-      "moves": 46271
+      "moves": 46278
     },
     {
       "key": "elite",
@@ -108,7 +108,7 @@
       "loss_per_move": 0.01503,
       "acpl": 14.4,
       "mistake_rate": 0.0972,
-      "moves": 15818
+      "moves": 15820
     },
     {
       "key": "elite",
@@ -124,11 +124,11 @@
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",
-      "value": "Stockfish 19 at depth 16 over 2421 classical games (both players 2600+, plus all of Gukesh's and Sindarov's); moves from move 16 on; clock = time left before the move"
+      "value": "Stockfish 19 at depth 16 over 2422 classical games (both players 2600+, plus all of Gukesh's and Sindarov's); moves from move 16 on; clock = time left before the move"
     },
     {
       "label": "engine_eval.py",

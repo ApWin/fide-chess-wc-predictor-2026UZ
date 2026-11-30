@@ -4,9 +4,9 @@
       "key": "tt_frequency",
       "measure": "How often a player gets into time trouble",
       "players": 66,
-      "observed_var": 0.04044,
+      "observed_var": 0.04051,
       "noise_var": 0.00579,
-      "real_var": 0.03465,
+      "real_var": 0.03472,
       "real_share": 0.857
     },
     {
@@ -30,11 +30,11 @@
     {
       "key": "opening_edge",
       "measure": "How much better a player scores in a given opening",
-      "players": 285,
-      "observed_var": 0.01349,
-      "noise_var": 0.01334,
-      "real_var": 0.00015,
-      "real_share": 0.011
+      "players": 286,
+      "observed_var": 0.01346,
+      "noise_var": 0.01337,
+      "real_var": 0.0001,
+      "real_share": 0.007
     },
     {
       "key": "big_stage",
@@ -42,15 +42,15 @@
       "players": 68,
       "observed_var": 0.01015,
       "noise_var": 0.0086,
-      "real_var": 0.00154,
+      "real_var": 0.00155,
       "real_share": 0.152
     },
     {
       "key": "opening_engine",
       "measure": "How much better a player comes out of a given opening (engine)",
       "players": 225,
-      "observed_var": 0.0028881,
-      "noise_var": 0.0026083,
+      "observed_var": 0.0028883,
+      "noise_var": 0.0026085,
       "real_var": 0.0002798,
       "real_share": 0.097
     }
@@ -58,7 +58,7 @@
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",

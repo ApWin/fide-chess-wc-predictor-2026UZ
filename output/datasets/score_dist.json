@@ -6,7 +6,7 @@
       "gukesh_points": 3.0,
       "sindarov_points": 11.0,
       "score": "3\u201311",
-      "probability": 0.0008
+      "probability": 0.0033
     },
     {
       "run": "baseline",
@@ -14,7 +14,7 @@
       "gukesh_points": 3.5,
       "sindarov_points": 10.5,
       "score": "3.5\u201310.5",
-      "probability": 0.0055
+      "probability": 0.0163
     },
     {
       "run": "baseline",
@@ -22,7 +22,7 @@
       "gukesh_points": 4.0,
       "sindarov_points": 10.0,
       "score": "4\u201310",
-      "probability": 0.0222
+      "probability": 0.0566
     },
     {
       "run": "baseline",
@@ -30,7 +30,7 @@
       "gukesh_points": 4.5,
       "sindarov_points": 9.5,
       "score": "4.5\u20139.5",
-      "probability": 0.0658
+      "probability": 0.1312
     },
     {
       "run": "baseline",
@@ -38,7 +38,7 @@
       "gukesh_points": 5.0,
       "sindarov_points": 9.0,
       "score": "5\u20139",
-      "probability": 0.1365
+      "probability": 0.2096
     },
     {
       "run": "baseline",
@@ -46,7 +46,7 @@
       "gukesh_points": 5.5,
       "sindarov_points": 8.5,
       "score": "5.5\u20138.5",
-      "probability": 0.2039
+      "probability": 0.2372
     },
     {
       "run": "baseline",
@@ -54,7 +54,7 @@
       "gukesh_points": 6.0,
       "sindarov_points": 8.0,
       "score": "6\u20138",
-      "probability": 0.2231
+      "probability": 0.187
     },
     {
       "run": "baseline",
@@ -62,7 +62,7 @@
       "gukesh_points": 6.5,
       "sindarov_points": 7.5,
       "score": "6.5\u20137.5",
-      "probability": 0.1775
+      "probability": 0.1042
     },
     {
       "run": "baseline",
@@ -70,7 +70,7 @@
       "gukesh_points": 7.0,
       "sindarov_points": 7.0,
       "score": "7\u20137",
-      "probability": 0.1033
+      "probability": 0.0407
     },
     {
       "run": "baseline",
@@ -78,7 +78,7 @@
       "gukesh_points": 7.5,
       "sindarov_points": 6.5,
       "score": "7.5\u20136.5",
-      "probability": 0.0439
+      "probability": 0.0111
     },
     {
       "run": "baseline",
@@ -86,15 +86,7 @@
       "gukesh_points": 8.0,
       "sindarov_points": 6.0,
       "score": "8\u20136",
-      "probability": 0.0137
-    },
-    {
-      "run": "baseline",
-      "model": "Ratings only",
-      "gukesh_points": 8.5,
-      "sindarov_points": 5.5,
-      "score": "8.5\u20135.5",
-      "probability": 0.0032
+      "probability": 0.0022
     },
     {
       "run": "combined",
@@ -102,7 +94,7 @@
       "gukesh_points": 3.0,
       "sindarov_points": 11.0,
       "score": "3\u201311",
-      "probability": 0.001
+      "probability": 0.0041
     },
     {
       "run": "combined",
@@ -110,7 +102,7 @@
       "gukesh_points": 3.5,
       "sindarov_points": 10.5,
       "score": "3.5\u201310.5",
-      "probability": 0.0068
+      "probability": 0.0195
     },
     {
       "run": "combined",
@@ -118,7 +110,7 @@
       "gukesh_points": 4.0,
       "sindarov_points": 10.0,
       "score": "4\u201310",
-      "probability": 0.0261
+      "probability": 0.0642
     },
     {
       "run": "combined",
@@ -126,7 +118,7 @@
       "gukesh_points": 4.5,
       "sindarov_points": 9.5,
       "score": "4.5\u20139.5",
-      "probability": 0.0742
+      "probability": 0.1439
     },
     {
       "run": "combined",
@@ -134,7 +126,7 @@
       "gukesh_points": 5.0,
       "sindarov_points": 9.0,
       "score": "5\u20139",
-      "probability": 0.1484
+      "probability": 0.2183
     },
     {
       "run": "combined",
@@ -142,7 +134,7 @@
       "gukesh_points": 5.5,
       "sindarov_points": 8.5,
       "score": "5.5\u20138.5",
-      "probability": 0.2106
+      "probability": 0.2354
     },
     {
       "run": "combined",
@@ -150,7 +142,7 @@
       "gukesh_points": 6.0,
       "sindarov_points": 8.0,
       "score": "6\u20138",
-      "probability": 0.2204
+      "probability": 0.1766
     },
     {
       "run": "combined",
@@ -158,7 +150,7 @@
       "gukesh_points": 6.5,
       "sindarov_points": 7.5,
       "score": "6.5\u20137.5",
-      "probability": 0.1681
+      "probability": 0.0926
     },
     {
       "run": "combined",
@@ -166,7 +158,7 @@
       "gukesh_points": 7.0,
       "sindarov_points": 7.0,
       "score": "7\u20137",
-      "probability": 0.0933
+      "probability": 0.0342
     },
     {
       "run": "combined",
@@ -174,7 +166,7 @@
       "gukesh_points": 7.5,
       "sindarov_points": 6.5,
       "score": "7.5\u20136.5",
-      "probability": 0.0371
+      "probability": 0.0088
     },
     {
       "run": "combined",
@@ -182,21 +174,13 @@
       "gukesh_points": 8.0,
       "sindarov_points": 6.0,
       "score": "8\u20136",
-      "probability": 0.0111
-    },
-    {
-      "run": "combined",
-      "model": "Ratings + all three features",
-      "gukesh_points": 8.5,
-      "sindarov_points": 5.5,
-      "score": "8.5\u20135.5",
-      "probability": 0.0023
+      "probability": 0.0016
     }
   ],
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",

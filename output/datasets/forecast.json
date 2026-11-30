@@ -3,74 +3,74 @@
     {
       "run": "baseline",
       "model": "Ratings only",
-      "sindarov_win": 0.9025,
-      "gukesh_win": 0.0975,
-      "tiebreak": 0.1033,
-      "sindarov_classical": 0.8354,
-      "gukesh_classical": 0.0613,
+      "sindarov_win": 0.972,
+      "gukesh_win": 0.028,
+      "tiebreak": 0.0407,
+      "sindarov_classical": 0.9458,
+      "gukesh_classical": 0.0135,
       "sindarov_adj_elo": 0.0,
       "gukesh_adj_elo": 0.0
     },
     {
       "run": "time_pressure",
       "model": "Ratings + time pressure",
-      "sindarov_win": 0.9192,
-      "gukesh_win": 0.0808,
-      "tiebreak": 0.0906,
-      "sindarov_classical": 0.86,
-      "gukesh_classical": 0.0493,
-      "sindarov_adj_elo": 8.8,
-      "gukesh_adj_elo": -1.5
+      "sindarov_win": 0.9781,
+      "gukesh_win": 0.0219,
+      "tiebreak": 0.0332,
+      "sindarov_classical": 0.9565,
+      "gukesh_classical": 0.0103,
+      "sindarov_adj_elo": 9.4,
+      "gukesh_adj_elo": -1.7
     },
     {
       "run": "openings",
       "model": "Ratings + openings",
-      "sindarov_win": 0.9008,
-      "gukesh_win": 0.0992,
-      "tiebreak": 0.1044,
-      "sindarov_classical": 0.8331,
-      "gukesh_classical": 0.0625,
-      "sindarov_adj_elo": -0.4,
-      "gukesh_adj_elo": 0.4
+      "sindarov_win": 0.9715,
+      "gukesh_win": 0.0285,
+      "tiebreak": 0.0412,
+      "sindarov_classical": 0.9449,
+      "gukesh_classical": 0.0139,
+      "sindarov_adj_elo": -0.5,
+      "gukesh_adj_elo": 0.5
     },
     {
       "run": "experience",
       "model": "Ratings + big-stage experience",
-      "sindarov_win": 0.9012,
-      "gukesh_win": 0.0988,
-      "tiebreak": 0.1046,
-      "sindarov_classical": 0.8333,
-      "gukesh_classical": 0.0621,
-      "sindarov_adj_elo": 6.7,
+      "sindarov_win": 0.9718,
+      "gukesh_win": 0.0282,
+      "tiebreak": 0.0411,
+      "sindarov_classical": 0.9453,
+      "gukesh_classical": 0.0137,
+      "sindarov_adj_elo": 6.6,
       "gukesh_adj_elo": 7.5
     },
     {
       "run": "combined",
       "model": "Ratings + all three features",
-      "sindarov_win": 0.9163,
-      "gukesh_win": 0.0837,
-      "tiebreak": 0.0933,
-      "sindarov_classical": 0.8558,
-      "gukesh_classical": 0.0509,
-      "sindarov_adj_elo": 15.0,
-      "gukesh_adj_elo": 6.5
+      "sindarov_win": 0.9773,
+      "gukesh_win": 0.0227,
+      "tiebreak": 0.0342,
+      "sindarov_classical": 0.9552,
+      "gukesh_classical": 0.0106,
+      "sindarov_adj_elo": 15.5,
+      "gukesh_adj_elo": 6.2
     },
     {
       "run": "situations",
       "model": "All features + match situations at face value",
-      "sindarov_win": 0.9137,
-      "gukesh_win": 0.0863,
-      "tiebreak": 0.1106,
-      "sindarov_classical": 0.8417,
-      "gukesh_classical": 0.0477,
-      "sindarov_adj_elo": 15.0,
-      "gukesh_adj_elo": 6.5
+      "sindarov_win": 0.9769,
+      "gukesh_win": 0.0231,
+      "tiebreak": 0.0402,
+      "sindarov_classical": 0.9509,
+      "gukesh_classical": 0.0088,
+      "sindarov_adj_elo": 15.5,
+      "gukesh_adj_elo": 6.2
     }
   ],
   "meta": [
     {
       "label": "Built",
-      "value": "2026-11-29 18:18 UTC"
+      "value": "2026-11-30 17:41 UTC"
     },
     {
       "label": "Input",
